@@ -1,0 +1,32 @@
+experiments.md
+
+# Local environments, package metadata and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.cache/
+.uv-cache/
+.huggingface/
+
+# Keep small, reproducible dataset definitions under version control.
+data/*
+!data/splits/
+!data/classes.json
+data/splits/*
+!data/splits/*.json
+
+# Model downloads, embeddings and checkpoints belong to each experiment.
+**/artifacts/**
+!**/artifacts/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Configs, metrics, logs and figures remain trackable.

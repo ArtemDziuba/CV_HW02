@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "dataset_id": "timm/oxford-iiit-pet",
+  "dataset_revision": "089695c834a7deb60505b7cc506672db1c31a6aa",
+  "classes": {
+    "0": {
+      "name": "abyssinian",
+      "species": "cat"
+    },
+    "1": {
+      "name": "american_bulldog",
+      "species": "dog"
+    },
+    "2": {
+      "name": "american_pit_bull_terrier",
+      "species": "dog"
+    },
+    "3": {
+      "name": "basset_hound",
+      "species": "dog"
+    },
+    "4": {
+      "name": "beagle",
+      "species": "dog"
+    },
+    "5": {
+      "name": "bengal",
+      "species": "cat"
+    },
+    "6": {
+      "name": "birman",
+      "species": "cat"
+    },
+    "7": {
+      "name": "bombay",
+      "species": "cat"
+    },
+    "8": {
+      "name": "boxer",
+      "species": "dog"
+    },
+    "9": {
+      "name": "british_shorthair",
+      "species": "cat"
+    },
+    "10": {
+      "name": "chihuahua",
+      "species": "dog"
+    },
+    "11": {
+      "name": "egyptian_mau",
+      "species": "cat"
+    },
+    "12": {
+      "name": "english_cocker_spaniel",
+      "species": "dog"
+    },
+    "13": {
+      "name": "english_setter",
+      "species": "dog"
+    },
+    "14": {
+      "name": "german_shorthaired",
+      "species": "dog"
+    },
+    "15": {
+      "name": "great_pyrenees",
+      "species": "dog"
+    },
+    "16": {
+      "name": "havanese",
+      "species": "dog"
+    },
+    "17": {
+      "name": "japanese_chin",
+      "species": "dog"
+    },
+    "18": {
+      "name": "keeshond",
+      "species": "dog"
+    },
+    "19": {
+      "name": "leonberger",
+      "species": "dog"
+    },
+    "20": {
+      "name": "maine_coon",
+      "species": "cat"
+    },
+    "21": {
+      "name": "miniature_pinscher",
+      "species": "dog"
+    },
+    "22": {
+      "name": "newfoundland",
+      "species": "dog"
+    },
+    "23": {
+      "name": "persian",
+      "species": "cat"
+    },
+    "24": {
+      "name": "pomeranian",
+      "species": "dog"
+    },
+    "25": {
+      "name": "pug",
+      "species": "dog"
+    },
+    "26": {
+      "name": "ragdoll",
+      "species": "cat"
+    },
+    "27": {
+      "name": "russian_blue",
+      "species": "cat"
+    },
+    "28": {
+      "name": "saint_bernard",
+      "species": "dog"
+    },
+    "29": {
+      "name": "samoyed",
+      "species": "dog"
+    },
+    "30": {
+      "name": "scottish_terrier",
+      "species": "dog"
+    },
+    "31": {
+      "name": "shiba_inu",
+      "species": "dog"
+    },
+    "32": {
+      "name": "siamese",
+      "species": "cat"
+    },
+    "33": {
+      "name": "sphynx",
+      "species": "cat"
+    },
+    "34": {
+      "name": "staffordshire_bull_terrier",
+      "species": "dog"
+    },
+    "35": {
+      "name": "wheaten_terrier",
+      "species": "dog"
+    },
+    "36": {
+      "name": "yorkshire_terrier",
+      "species": "dog"
+    }
+  }
+}

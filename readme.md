@@ -1,0 +1,215 @@
+# Oxford-IIIT Pet: zero-shot vs trained
+
+The research plan is in `experiments.md`; the assignment requirements are in
+`assignment.md`. Shared code covers dataset management, evaluation and logging.
+Model loading, transforms, prompts, training, embeddings and plots stay in each
+experiment's notebooks.
+
+## Setup and notebook imports
+
+From the repository root, install the isolated environment and editable package:
+
+```powershell
+uv sync --extra test --extra notebook
+uv run python -m ipykernel install --user --name pet-research --display-name "Pet research"
+```
+
+Select that kernel in Jupyter. The editable installation makes `from src...`
+work in nested experiment directories, without absolute paths or `sys.path`
+changes. `uv.lock` fixes dependency versions. The `notebook` extra supplies
+PyTorch and the kernel; individual notebooks may need additional model libraries.
+For a specific CUDA build, install the appropriate PyTorch build in this same
+environment. Without uv: `python -m pip install -e ".[test,notebook]"`.
+
+## Shared infrastructure
+
+`src/dataset.py` loads `timm/oxford-iiit-pet` at revision
+`089695c834a7deb60505b7cc506672db1c31a6aa`, reuses the Hugging Face cache, and
+preserves its original 37 breed indices and `label_cat_dog` species names. The
+[dataset card](https://huggingface.co/datasets/timm/oxford-iiit-pet/blob/089695c834a7deb60505b7cc506672db1c31a6aa/README.md)
+documents the schema; the implementation also checks the actual loaded data.
+
+```python
+from src.dataset import (
+    load_dataset, generate_splits, load_splits, PetDataset,
+    get_class_names, get_class_mapping, create_few_shot_subset,
+)
+
+official = load_dataset()  # First call downloads data; subsequent calls reuse it.
+splits = generate_splits(official)  # Once only; existing definitions are validated.
+splits = load_splits(official)      # Normal notebook use.
+class_names = get_class_names()    # Score column i always corresponds to this list[i].
+class_mapping = get_class_mapping()  # {index: {name, species}}
+
+# Define image_transform in this notebook using the selected model's requirements.
+train = PetDataset(official, "train", transform=image_transform)
+validation = PetDataset(official, "validation", transform=image_transform)
+test = PetDataset(official, "test", transform=image_transform)
+few_shot = create_few_shot_subset(train, images_per_class=5, seed=42)
+# images_per_class=None selects all available training images.
+
+from torch.utils.data import DataLoader
+loader = DataLoader(few_shot, batch_size=32, shuffle=True)
+# Each batch contains image, label and sample_id.
+```
+
+Splits use stratified sampling of the **official training set**, seed 42, with
+20% reserved for validation: **2,944 / 736 / 3,669** images. All 37 breeds are
+present in each split. The test indices retain the entire official test split
+and its original order. The committed JSON files contain original split indices,
+stable identifiers (`timm/oxford-iiit-pet/<image_id>`), revision, seed, class counts
+and a shared SHA-256 split identifier. `classes.json` preserves breed ordering and
+species. Validation checks metadata and exact deterministic membership, including
+cross-split ID uniqueness and complete official-training coverage.
+
+Existing files are never silently regenerated. Incomplete, changed or incompatible
+definitions raise an error. A deliberate alternative protocol requires a separate
+`data_dir`, passed consistently to all dataset functions. Default paths are
+resolved relative to this editable package, independent of notebook location.
+Few-shot subsets accept only the training dataset, have exactly k images per
+breed, and are nested for identical seeds and input datasets. Notebook authors
+must also seed model initialization, shuffling and training themselves.
+
+Use **validation only** for prompt, model, hyperparameter and checkpoint choices.
+Use test only to evaluate finalized configurations and conduct the required error
+analysis. Record validation labels used for selection separately from training
+labels used for fitting. Creating a test DataLoader does not authorize tuning on it.
+
+`src/evaluation.py` accepts sequences, NumPy arrays and PyTorch tensors:
+
+```python
+from src.evaluation import evaluate_predictions, get_confusion_matrix, aggregate_results
+
+# y_true, y_pred and scores come from notebook inference in the same sample order.
+metrics = evaluate_predictions(y_true, y_pred, scores=scores)
+normalized_cm = get_confusion_matrix(y_true, y_pred, normalize="true")
+# Group identical configurations first; only seeds should differ.
+summary = aggregate_results(seed_results)
+```
+
+The result contains accuracy, macro precision/recall/F1, optional top-5 accuracy,
+per-class precision/recall/F1/support, and a 37-by-37 confusion matrix (true rows,
+predicted columns). All rates are fractions in [0, 1]. Every breed contributes to
+macro metrics, including absent breeds with zero precision/recall/F1
+(`zero_division=0`). Consequently, perfect predictions on a subset missing breeds
+have accuracy 1 but can have macro metrics below 1. Top-5 is `None` without scores;
+finite logits, probabilities and similarities are ranked directly. Exact ties
+favor higher class indices. Score columns must follow `class_names`.
+
+`get_per_class_metrics`, `get_confusion_matrix` and `calculate_top_k_accuracy` are
+also available individually. `num_classes` defaults to 37; override it only for
+synthetic checks or a separate task. Aggregation returns mean, population standard
+deviation (`ddof=0`), minimum, maximum and measured `num_runs` for each scalar
+metric. Null values are excluded and counted explicitly. It never groups runs;
+it rejects differing known configuration fields, and callers must group any
+additional notebook-specific settings themselves.
+
+`src/experiment_logging.py` writes to paths supplied by the notebook. A compact
+validation-evaluation example, after notebook inference, is:
+
+```python
+from pathlib import Path
+from src.dataset import DATASET_REVISION
+from src.experiment_logging import (
+    logged_run, measure_operation, save_metrics, save_predictions,
+    save_training_history, save_run_metadata,
+)
+
+# Relative to this experiment notebook's working directory.
+output_dir = Path("results")
+loader = DataLoader(validation, batch_size=32, shuffle=False)
+config = {
+    "experiment_id": "01", "model_name": model_name,
+    "checkpoint_id": checkpoint_id, "initialization": "pretrained",
+    "training_mode": "zero_shot", "seed": 42,
+    "dataset_revision": DATASET_REVISION,
+    "dataset_split_id": splits["train"]["split_id"],
+    "num_train_samples": 0, "num_validation_samples": len(validation),
+    "prompt_config": prompt_config, "device": str(device),
+    "hyperparameters": {"batch_size": 32},
+    # Include preprocessing, library versions, hardware and other relevant settings.
+}
+
+with logged_run(output_dir, config) as run:
+    with measure_operation(device) as inference:
+        # infer_in_notebook is a notebook-defined function, not a shared helper.
+        y_true, y_pred, scores, sample_ids = infer_in_notebook(loader)
+    metrics = evaluate_predictions(y_true, y_pred, scores)
+    save_metrics({
+        **config, **metrics, "run_id": run.name, "split": "validation",
+        "training_time_sec": None, "feature_extraction_time_sec": None,
+        "inference_time_sec": inference["duration_sec"],
+        "peak_vram_mb": inference["peak_vram_mb"],
+        "num_inference_samples": len(y_true), "status": "completed",
+    }, run / "validation_metrics.json")
+    save_predictions([
+        {"run_id": run.name, "sample_id": sample_id, "split": "validation",
+         "true_label": int(truth), "predicted_label": int(prediction),
+         "class_scores": row_scores, "score_type": "similarity"}
+        for sample_id, truth, prediction, row_scores in zip(sample_ids, y_true, y_pred, scores)
+    ], run / "validation_predictions.parquet")
+```
+
+Set `score_type` to the actual notebook output: `logits`, `probabilities`, or
+`similarity`. No conversion or calibration is performed. `confidence` is optional
+and reserved for probability values. Probability score vectors must be normalized;
+raw similarities and logits must retain their own score type.
+
+Each run gets a UUID-based directory, `config.json` and `started.json`; the context
+adds `completed.json` or `failed.json` and re-raises errors, including interrupts.
+A killed kernel leaves the started record for later reconciliation. For runs
+spanning separate cells, use `create_run(output_dir, config)` and save explicit
+completion/failure metadata with `save_run_metadata`. Never reuse a run directory.
+All export functions refuse to overwrite existing files. Save training histories
+once at completion, or use distinct epoch/shard filenames for incremental saves.
+
+Output conventions:
+
+- Configurations and metadata: JSON, including flexible experiment-specific fields.
+- Epoch history: `save_training_history(history, path)` writes CSV (also supports
+  JSON/Parquet), with common loss/accuracy/F1/LR/time columns and extra columns.
+  Zero-shot runs need no history file.
+- Final metrics: `save_metrics(records, path)` writes JSON/CSV/Parquet with one
+  record per run and evaluated split. JSON preserves nested per-class metrics and
+  confusion matrices; CSV encodes nested fields as JSON strings. Use distinct
+  files per split in each run. Combining files across runs is notebook work.
+- Individual predictions: `save_predictions(records, path)` writes Parquet
+  (recommended), JSON or CSV. Required columns are run ID, sample ID, split, true
+  label and predicted label; all 37 scores, their type and other fields are optional.
+  Parquet preserves native score lists.
+- Unavailable values: JSON/Parquet nulls or empty CSV cells. Measurements are never
+  fabricated. Scalar result fields and extra experiment-specific columns survive
+  export. Table inputs may be records or pandas DataFrames.
+
+Supported training modes are `zero_shot`, `linear_probe`, `partial_fine_tuning`,
+`full_fine_tuning`, and `from_scratch`.
+
+Measure training, feature extraction and inference in **separate**
+`measure_operation(device)` contexts. CPU uses `perf_counter` and reports null GPU
+memory. CUDA synchronizes at both boundaries and resets peak allocated-memory
+statistics before starting. Peak memory is absolute allocated MiB, including
+resident model tensors, not reserved memory; the historical column name is
+`peak_vram_mb`. Warm up separately, use matching hardware/batch sizes, and do not
+nest CUDA measurements or run concurrent measured operations on the same device.
+Cached feature extraction is counted once, separately from classifier training.
+
+Each experiment owns its `experiment.ipynb`, `logs/`, `results/`, `figures/` and
+`artifacts/`. Store checkpoints and cached embeddings in that experiment's
+`artifacts/`; these and downloaded data/environments/caches are ignored by Git.
+Split definitions, configs, metrics, logs and figures remain trackable. The
+existing ignore rule for `experiments.md` has been preserved.
+
+## Verification
+
+```powershell
+uv run --extra test python -m pytest -q
+# Once the pinned dataset is cached, opt into the real-data check (no download):
+$env:PET_RUN_INTEGRATION = "1"
+uv run --extra test python -m pytest -q -m integration
+```
+
+Tests use synthetic evaluation/logging records and a synthetic dataset with the
+official schema and sizes. Real-data checks are opt-in. PyTorch interoperability
+and actual CUDA tests skip when their dependencies/hardware are unavailable;
+CUDA synchronization/reset ordering also has a dependency-free mock test.
+No model weights are downloaded and no experiments are trained by these tests.
