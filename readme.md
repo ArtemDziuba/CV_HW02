@@ -1,9 +1,25 @@
 # Oxford-IIIT Pet: zero-shot vs trained
 
-The research plan is in `experiments.md`; the assignment requirements are in
+The local research plan is in `data/experiments.md`; the assignment requirements are in
 `assignment.md`. Shared code covers dataset management, evaluation and logging.
 Model loading, transforms, prompts, training, embeddings and plots stay in each
 experiment's notebooks.
+
+## Experiment notebooks
+
+- [Experiment 01: zero-shot model benchmark](experiments/01_zero_shot_benchmark/experiment.ipynb)
+  compares five frozen, pinned checkpoints and exports reusable image embeddings.
+- [Experiment 02: prompt engineering](experiments/02_prompt_engineering/experiment.ipynb)
+  compares five prompt strategies on those embeddings and selects prompts using
+  validation macro F1 only.
+
+Both notebooks are supplied **unexecuted**: no experiment results are claimed.
+Install the additional model dependencies listed in the notebooks. Run Experiment
+01 validation before Experiment 02 and paste the exact exported cache paths into
+Experiment 02; cache mismatches fail instead of recomputing image embeddings.
+Final test evaluation is a separate, disabled-by-default step in each notebook.
+Freeze validation choices first, then produce Experiment 01 test caches for the
+final Experiment 02 comparisons. Only Experiments 01 and 02 are implemented here.
 
 ## Setup and notebook imports
 
