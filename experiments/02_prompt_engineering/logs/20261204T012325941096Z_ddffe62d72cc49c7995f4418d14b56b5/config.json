@@ -1,0 +1,310 @@
+{
+  "experiment_id": "02",
+  "model_name": "siglip_b16",
+  "checkpoint_id": "timm/ViT-B-16-SigLIP@41f575766f40e752fdd1383e9565b7f02388c1c4",
+  "initialization": "pretrained",
+  "training_mode": "zero_shot",
+  "seed": 42,
+  "device": "cuda",
+  "dataset_revision": "089695c834a7deb60505b7cc506672db1c31a6aa",
+  "dataset_split_id": "01f61c187c353b81a65e97aebe3563cc7f70456ff87852387f4de1961719e600",
+  "class_names": [
+    "abyssinian",
+    "american_bulldog",
+    "american_pit_bull_terrier",
+    "basset_hound",
+    "beagle",
+    "bengal",
+    "birman",
+    "bombay",
+    "boxer",
+    "british_shorthair",
+    "chihuahua",
+    "egyptian_mau",
+    "english_cocker_spaniel",
+    "english_setter",
+    "german_shorthaired",
+    "great_pyrenees",
+    "havanese",
+    "japanese_chin",
+    "keeshond",
+    "leonberger",
+    "maine_coon",
+    "miniature_pinscher",
+    "newfoundland",
+    "persian",
+    "pomeranian",
+    "pug",
+    "ragdoll",
+    "russian_blue",
+    "saint_bernard",
+    "samoyed",
+    "scottish_terrier",
+    "shiba_inu",
+    "siamese",
+    "sphynx",
+    "staffordshire_bull_terrier",
+    "wheaten_terrier",
+    "yorkshire_terrier"
+  ],
+  "num_train_samples": 0,
+  "num_validation_samples": 0,
+  "num_validation_labels_for_selection": 0,
+  "prompt_config": {
+    "name": "prompt_comparison",
+    "texts": {
+      "class_name": [
+        [
+          "abyssinian"
+        ],
+        [
+          "american bulldog"
+        ],
+        [
+          "american pit bull terrier"
+        ],
+        [
+          "basset hound"
+        ],
+        [
+          "beagle"
+        ],
+        [
+          "bengal"
+        ],
+        [
+          "birman"
+        ],
+        [
+          "bombay"
+        ],
+        [
+          "boxer"
+        ],
+        [
+          "british shorthair"
+        ],
+        [
+          "chihuahua"
+        ],
+        [
+          "egyptian mau"
+        ],
+        [
+          "english cocker spaniel"
+        ],
+        [
+          "english setter"
+        ],
+        [
+          "german shorthaired"
+        ],
+        [
+          "great pyrenees"
+        ],
+        [
+          "havanese"
+        ],
+        [
+          "japanese chin"
+        ],
+        [
+          "keeshond"
+        ],
+        [
+          "leonberger"
+        ],
+        [
+          "maine coon"
+        ],
+        [
+          "miniature pinscher"
+        ],
+        [
+          "newfoundland"
+        ],
+        [
+          "persian"
+        ],
+        [
+          "pomeranian"
+        ],
+        [
+          "pug"
+        ],
+        [
+          "ragdoll"
+        ],
+        [
+          "russian blue"
+        ],
+        [
+          "saint bernard"
+        ],
+        [
+          "samoyed"
+        ],
+        [
+          "scottish terrier"
+        ],
+        [
+          "shiba inu"
+        ],
+        [
+          "siamese"
+        ],
+        [
+          "sphynx"
+        ],
+        [
+          "staffordshire bull terrier"
+        ],
+        [
+          "wheaten terrier"
+        ],
+        [
+          "yorkshire terrier"
+        ]
+      ],
+      "species_aware": [
+        [
+          "A photo of a abyssinian cat."
+        ],
+        [
+          "A photo of a american bulldog dog."
+        ],
+        [
+          "A photo of a american pit bull terrier dog."
+        ],
+        [
+          "A photo of a basset hound dog."
+        ],
+        [
+          "A photo of a beagle dog."
+        ],
+        [
+          "A photo of a bengal cat."
+        ],
+        [
+          "A photo of a birman cat."
+        ],
+        [
+          "A photo of a bombay cat."
+        ],
+        [
+          "A photo of a boxer dog."
+        ],
+        [
+          "A photo of a british shorthair cat."
+        ],
+        [
+          "A photo of a chihuahua dog."
+        ],
+        [
+          "A photo of a egyptian mau cat."
+        ],
+        [
+          "A photo of a english cocker spaniel dog."
+        ],
+        [
+          "A photo of a english setter dog."
+        ],
+        [
+          "A photo of a german shorthaired dog."
+        ],
+        [
+          "A photo of a great pyrenees dog."
+        ],
+        [
+          "A photo of a havanese dog."
+        ],
+        [
+          "A photo of a japanese chin dog."
+        ],
+        [
+          "A photo of a keeshond dog."
+        ],
+        [
+          "A photo of a leonberger dog."
+        ],
+        [
+          "A photo of a maine coon cat."
+        ],
+        [
+          "A photo of a miniature pinscher dog."
+        ],
+        [
+          "A photo of a newfoundland dog."
+        ],
+        [
+          "A photo of a persian cat."
+        ],
+        [
+          "A photo of a pomeranian dog."
+        ],
+        [
+          "A photo of a pug dog."
+        ],
+        [
+          "A photo of a ragdoll cat."
+        ],
+        [
+          "A photo of a russian blue cat."
+        ],
+        [
+          "A photo of a saint bernard dog."
+        ],
+        [
+          "A photo of a samoyed dog."
+        ],
+        [
+          "A photo of a scottish terrier dog."
+        ],
+        [
+          "A photo of a shiba inu dog."
+        ],
+        [
+          "A photo of a siamese cat."
+        ],
+        [
+          "A photo of a sphynx cat."
+        ],
+        [
+          "A photo of a staffordshire bull terrier dog."
+        ],
+        [
+          "A photo of a wheaten terrier dog."
+        ],
+        [
+          "A photo of a yorkshire terrier dog."
+        ]
+      ]
+    },
+    "aggregation": "normalize-mean-normalize"
+  },
+  "hyperparameters": {
+    "batch_size": 32,
+    "precision": "fp32",
+    "workers": 0,
+    "warmup_batches": 1
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "open_clip_torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "4.57.6",
+    "huggingface_hub": "0.36.2",
+    "numpy": "2.5.5",
+    "datasets": "4.8.5"
+  },
+  "hardware": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "cuda": "13.2",
+    "torch_threads": 8
+  },
+  "run_id": "20261204T012325941096Z_ddffe62d72cc49c7995f4418d14b56b5"
+}

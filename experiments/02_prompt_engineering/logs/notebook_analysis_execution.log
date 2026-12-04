@@ -1,0 +1,124 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Cell 1: from pathlib import Path
+Cell 1 finished (8.4s elapsed)
+Cell 3: DESCRIPTIONS = {
+Cell 3 finished (8.4s elapsed)
+Cell 4: def compare_prompts(key, split, kinds, cache_paths, selection=None):
+Cell 4 finished (8.4s elapsed)
+Cell 6: validation_results = []
+Traceback (most recent call last):
+  File "/home/kofful/UCU/CV/CV_HW02/scripts/execute_notebook.py", line 33, in <module>
+    asyncio.run(execute(Path(sys.argv[1]).resolve()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kofful/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/home/kofful/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/kofful/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/kofful/UCU/CV/CV_HW02/scripts/execute_notebook.py", line 25, in execute
+    await client.async_execute_cell(cell, index)
+  File "/home/kofful/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/kofful/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+validation_results = []
+for key in MODELS:
+    validation_results.extend(compare_prompts(key, 'validation', PROMPT_ORDER, VALIDATION_CACHES))
+
+table = pd.DataFrame(validation_results)
+for metric in ['accuracy', 'macro_f1', 'top5_accuracy']:
+    for baseline in ['class_name', 'species_aware']:
+        reference = table[table.prompt_name == baseline].set_index('model_name')[metric]
+        table[f'{metric}_delta_vs_{baseline}'] = table[metric] - table.model_name.map(reference)
+display(table[['model_name', 'prompt_name', 'accuracy', 'macro_f1', 'top5_accuracy',
+               'accuracy_delta_vs_class_name', 'accuracy_delta_vs_species_aware',
+               'macro_f1_delta_vs_class_name', 'macro_f1_delta_vs_species_aware']])
+recall = pd.DataFrame({(r['model_name'], r['prompt_name']): r['per_class']['recall']
+                       for r in validation_results}, index=class_names)
+display(recall)
+
+selected = {}
+for key in MODELS:
+    rows = [r for r in validation_results if r['model_name'] == key]
+    best = max(rows, key=lambda r: (r['macro_f1'], r['accuracy'], -PROMPT_ORDER.index(r['prompt_name'])))
+    selected[key] = {'prompt_name': best['prompt_name'], 'run_id': best['run_id'],
+                     'macro_f1': best['macro_f1'], 'accuracy': best['accuracy']}
+selection_record = {'selected': selected, 'dataset_split_id': SPLIT_ID,
+    'checkpoints': MODELS, 'versions': VERSIONS,
+    'prompts': {kind: make_prompts(kind) for kind in PROMPT_ORDER},
+    'validation_run_ids': [r['run_id'] for r in validation_results],
+    'selection_rule': 'macro_f1 descending, accuracy descending, predefined prompt order'}
+with logged_run(EXP2 / 'results', {'experiment_id': '02', 'purpose': 'validation_selection'}) as summary_run:
+    save_run_metadata(selection_record, summary_run / 'selection.json')
+    # Exclusive directory makes summary export paths unique.
+    table.to_csv(summary_run / 'validation_comparison.csv', index=False)
+    recall.to_csv(summary_run / 'validation_per_class_recall.csv')
+    heatmap = table.pivot(index='model_name', columns='prompt_name', values='macro_f1').reindex(columns=PROMPT_ORDER)
+    fig, ax = plt.subplots(figsize=(10, 4))
+    im = ax.imshow(heatmap.to_numpy(), vmin=0, vmax=1, cmap='viridis')
+    ax.set_xticks(range(len(PROMPT_ORDER)), PROMPT_ORDER, rotation=30, ha='right')
+    ax.set_yticks(range(len(heatmap)), heatmap.index)
+    for i in range(len(heatmap)):
+        for j in range(len(PROMPT_ORDER)):
+            ax.text(j, i, f'{heatmap.iloc[i, j]:.3f}', ha='center', va='center', color='white')
+    fig.colorbar(im, ax=ax, label='Validation macro F1'); fig.tight_layout()
+    fig.savefig(EXP2 / 'figures' / f'prompt_comparison_{summary_run.name}.png')
+print('Selection file:', summary_run / 'selection.json')
+(EXP2 / 'results/execution_manifest.json').write_text(json.dumps({
+    'selection_file': str((summary_run / 'selection.json').relative_to(ROOT)),
+    'validation_metrics': [str((EXP2 / 'results' / r['run_id'] / 'validation_metrics.json').relative_to(ROOT)) for r in validation_results]
+}, indent=2) + '\n')
+
+------------------
+
+----- stdout -----
+Starting clip_b32 validation: ['class_name', 'generic', 'species_aware', 'description', 'ensemble']
+----- stderr -----
+
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]
+----- stderr -----
+
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 2895.82it/s]
+----- stderr -----
+
+----- stdout -----
+Reusing explicitly recorded run: 20261204T012306583724Z_354837ce532f49c3a22ef967c19c7646
+----- stdout -----
+Reusing explicitly recorded run: 20261204T012307010292Z_288972d2f00044ebbb6b255300f9940d
+----- stdout -----
+Reusing explicitly recorded run: 20261204T012307242344Z_290fbe49b1c64446a89075adc69615ea
+----- stdout -----
+Reusing explicitly recorded run: 20261204T012307472812Z_bf8b74214250440d8c22b7774970251e
+----- stdout -----
+Reusing explicitly recorded run: 20261204T012307702692Z_29ac544a8ae64d0aa62bf1d150d2c398
+----- stdout -----
+Completed clip_b32 validation
+------------------
+
+---------------------------------------------------------------------------
+UnboundLocalError                         Traceback (most recent call last)
+Cell In[4], line 3
+      1 validation_results = []
+      2 for key in MODELS:
+----> 3     validation_results.extend(compare_prompts(key, 'validation', PROMPT_ORDER, VALIDATION_CACHES))
+      4
+      5 table = pd.DataFrame(validation_results)
+      6 for metric in ['accuracy', 'macro_f1', 'top5_accuracy']:
+
+Cell In[3], line 62, in compare_prompts(key, split, kinds, cache_paths, selection)
+     58                     prompt_name=kind))
+     59                 registry[registry_key] = str((run / f'{split}_metrics.json').relative_to(ROOT))
+     60                 registry_path.write_text(json.dumps(registry, indent=2) + '\n')
+     61         print(f'Completed {key} {split}', flush=True)
+---> 62         del model, x, prototypes
+     63         gc.collect()
+     64         if DEVICE.type == 'cuda': torch.cuda.empty_cache()
+     65     return records
+
+UnboundLocalError: cannot access local variable 'prototypes' where it is not associated with a value

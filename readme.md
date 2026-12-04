@@ -21,9 +21,17 @@ The notebook includes repeated latency measurements, paired bootstrap intervals,
 confusion matrices, attention-pooling maps, and a visual review of 50 sampled errors.
 The review is explicitly LLM-assisted, not independently verified human annotation.
 
-Experiment 02 currently contains its predefined prompt protocol; its execution
-uses the exact Experiment 01 cache paths recorded in
-`experiments/01_zero_shot_benchmark/results/execution_manifest.json`.
+Experiment 02 is also executed: **25 validation** and **14 unique test** prompt
+configurations. Ensembles won validation selection for four models; SigLIP retained
+the predefined species-aware prompt and remains the overall winner. Added breed
+descriptions reduced validation accuracy against species-aware prompts in all five
+models. The [held-out prompt table](experiments/02_prompt_engineering/results/test_comparison.csv)
+and [paired intervals](experiments/02_prompt_engineering/results/paired_accuracy_intervals.csv)
+show that ensemble gains over species context are small (0.14–0.49 percentage
+points), with most intervals including zero. All species-aware cached predictions
+and logits exactly match Experiment 01. Selection uses 736 distinct validation
+labels; no target training examples are used to fit weights.
+
 Model weights and feature caches stay ignored under `artifacts/`; the run configs,
 metrics, predictions, figures and notebook outputs are tracked. A fresh clone
 must regenerate the ignored caches by running Experiment 01 first.
@@ -48,7 +56,7 @@ From the repository root, install the isolated environment and editable package:
 
 ```powershell
 uv sync --extra test --extra notebook
-uv run python -m ipykernel install --user --name pet-research --display-name "Pet research"
+uv run --extra notebook python -m ipykernel install --user --name pet-research --display-name "Pet research"
 ```
 
 Select that kernel in Jupyter. The editable installation makes `from src...`

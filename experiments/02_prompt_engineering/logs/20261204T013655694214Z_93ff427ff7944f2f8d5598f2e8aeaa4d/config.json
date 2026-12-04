@@ -1,0 +1,760 @@
+{
+  "experiment_id": "02",
+  "model_name": "clip_b16",
+  "checkpoint_id": "timm/vit_base_patch16_clip_224.openai@977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d",
+  "initialization": "pretrained",
+  "training_mode": "zero_shot",
+  "seed": 42,
+  "device": "cuda",
+  "dataset_revision": "089695c834a7deb60505b7cc506672db1c31a6aa",
+  "dataset_split_id": "01f61c187c353b81a65e97aebe3563cc7f70456ff87852387f4de1961719e600",
+  "class_names": [
+    "abyssinian",
+    "american_bulldog",
+    "american_pit_bull_terrier",
+    "basset_hound",
+    "beagle",
+    "bengal",
+    "birman",
+    "bombay",
+    "boxer",
+    "british_shorthair",
+    "chihuahua",
+    "egyptian_mau",
+    "english_cocker_spaniel",
+    "english_setter",
+    "german_shorthaired",
+    "great_pyrenees",
+    "havanese",
+    "japanese_chin",
+    "keeshond",
+    "leonberger",
+    "maine_coon",
+    "miniature_pinscher",
+    "newfoundland",
+    "persian",
+    "pomeranian",
+    "pug",
+    "ragdoll",
+    "russian_blue",
+    "saint_bernard",
+    "samoyed",
+    "scottish_terrier",
+    "shiba_inu",
+    "siamese",
+    "sphynx",
+    "staffordshire_bull_terrier",
+    "wheaten_terrier",
+    "yorkshire_terrier"
+  ],
+  "num_train_samples": 0,
+  "num_validation_samples": 0,
+  "num_validation_labels_for_selection": 0,
+  "prompt_config": {
+    "name": "prompt_comparison",
+    "texts": {
+      "class_name": [
+        [
+          "abyssinian"
+        ],
+        [
+          "american bulldog"
+        ],
+        [
+          "american pit bull terrier"
+        ],
+        [
+          "basset hound"
+        ],
+        [
+          "beagle"
+        ],
+        [
+          "bengal"
+        ],
+        [
+          "birman"
+        ],
+        [
+          "bombay"
+        ],
+        [
+          "boxer"
+        ],
+        [
+          "british shorthair"
+        ],
+        [
+          "chihuahua"
+        ],
+        [
+          "egyptian mau"
+        ],
+        [
+          "english cocker spaniel"
+        ],
+        [
+          "english setter"
+        ],
+        [
+          "german shorthaired"
+        ],
+        [
+          "great pyrenees"
+        ],
+        [
+          "havanese"
+        ],
+        [
+          "japanese chin"
+        ],
+        [
+          "keeshond"
+        ],
+        [
+          "leonberger"
+        ],
+        [
+          "maine coon"
+        ],
+        [
+          "miniature pinscher"
+        ],
+        [
+          "newfoundland"
+        ],
+        [
+          "persian"
+        ],
+        [
+          "pomeranian"
+        ],
+        [
+          "pug"
+        ],
+        [
+          "ragdoll"
+        ],
+        [
+          "russian blue"
+        ],
+        [
+          "saint bernard"
+        ],
+        [
+          "samoyed"
+        ],
+        [
+          "scottish terrier"
+        ],
+        [
+          "shiba inu"
+        ],
+        [
+          "siamese"
+        ],
+        [
+          "sphynx"
+        ],
+        [
+          "staffordshire bull terrier"
+        ],
+        [
+          "wheaten terrier"
+        ],
+        [
+          "yorkshire terrier"
+        ]
+      ],
+      "generic": [
+        [
+          "A photo of a abyssinian."
+        ],
+        [
+          "A photo of a american bulldog."
+        ],
+        [
+          "A photo of a american pit bull terrier."
+        ],
+        [
+          "A photo of a basset hound."
+        ],
+        [
+          "A photo of a beagle."
+        ],
+        [
+          "A photo of a bengal."
+        ],
+        [
+          "A photo of a birman."
+        ],
+        [
+          "A photo of a bombay."
+        ],
+        [
+          "A photo of a boxer."
+        ],
+        [
+          "A photo of a british shorthair."
+        ],
+        [
+          "A photo of a chihuahua."
+        ],
+        [
+          "A photo of a egyptian mau."
+        ],
+        [
+          "A photo of a english cocker spaniel."
+        ],
+        [
+          "A photo of a english setter."
+        ],
+        [
+          "A photo of a german shorthaired."
+        ],
+        [
+          "A photo of a great pyrenees."
+        ],
+        [
+          "A photo of a havanese."
+        ],
+        [
+          "A photo of a japanese chin."
+        ],
+        [
+          "A photo of a keeshond."
+        ],
+        [
+          "A photo of a leonberger."
+        ],
+        [
+          "A photo of a maine coon."
+        ],
+        [
+          "A photo of a miniature pinscher."
+        ],
+        [
+          "A photo of a newfoundland."
+        ],
+        [
+          "A photo of a persian."
+        ],
+        [
+          "A photo of a pomeranian."
+        ],
+        [
+          "A photo of a pug."
+        ],
+        [
+          "A photo of a ragdoll."
+        ],
+        [
+          "A photo of a russian blue."
+        ],
+        [
+          "A photo of a saint bernard."
+        ],
+        [
+          "A photo of a samoyed."
+        ],
+        [
+          "A photo of a scottish terrier."
+        ],
+        [
+          "A photo of a shiba inu."
+        ],
+        [
+          "A photo of a siamese."
+        ],
+        [
+          "A photo of a sphynx."
+        ],
+        [
+          "A photo of a staffordshire bull terrier."
+        ],
+        [
+          "A photo of a wheaten terrier."
+        ],
+        [
+          "A photo of a yorkshire terrier."
+        ]
+      ],
+      "species_aware": [
+        [
+          "A photo of a abyssinian cat."
+        ],
+        [
+          "A photo of a american bulldog dog."
+        ],
+        [
+          "A photo of a american pit bull terrier dog."
+        ],
+        [
+          "A photo of a basset hound dog."
+        ],
+        [
+          "A photo of a beagle dog."
+        ],
+        [
+          "A photo of a bengal cat."
+        ],
+        [
+          "A photo of a birman cat."
+        ],
+        [
+          "A photo of a bombay cat."
+        ],
+        [
+          "A photo of a boxer dog."
+        ],
+        [
+          "A photo of a british shorthair cat."
+        ],
+        [
+          "A photo of a chihuahua dog."
+        ],
+        [
+          "A photo of a egyptian mau cat."
+        ],
+        [
+          "A photo of a english cocker spaniel dog."
+        ],
+        [
+          "A photo of a english setter dog."
+        ],
+        [
+          "A photo of a german shorthaired dog."
+        ],
+        [
+          "A photo of a great pyrenees dog."
+        ],
+        [
+          "A photo of a havanese dog."
+        ],
+        [
+          "A photo of a japanese chin dog."
+        ],
+        [
+          "A photo of a keeshond dog."
+        ],
+        [
+          "A photo of a leonberger dog."
+        ],
+        [
+          "A photo of a maine coon cat."
+        ],
+        [
+          "A photo of a miniature pinscher dog."
+        ],
+        [
+          "A photo of a newfoundland dog."
+        ],
+        [
+          "A photo of a persian cat."
+        ],
+        [
+          "A photo of a pomeranian dog."
+        ],
+        [
+          "A photo of a pug dog."
+        ],
+        [
+          "A photo of a ragdoll cat."
+        ],
+        [
+          "A photo of a russian blue cat."
+        ],
+        [
+          "A photo of a saint bernard dog."
+        ],
+        [
+          "A photo of a samoyed dog."
+        ],
+        [
+          "A photo of a scottish terrier dog."
+        ],
+        [
+          "A photo of a shiba inu dog."
+        ],
+        [
+          "A photo of a siamese cat."
+        ],
+        [
+          "A photo of a sphynx cat."
+        ],
+        [
+          "A photo of a staffordshire bull terrier dog."
+        ],
+        [
+          "A photo of a wheaten terrier dog."
+        ],
+        [
+          "A photo of a yorkshire terrier dog."
+        ]
+      ],
+      "description": [
+        [
+          "A photo of a abyssinian cat with a short ticked coat and large ears."
+        ],
+        [
+          "A photo of a american bulldog dog with a muscular body and broad head."
+        ],
+        [
+          "A photo of a american pit bull terrier dog with a short coat and muscular body."
+        ],
+        [
+          "A photo of a basset hound dog with long drooping ears and short legs."
+        ],
+        [
+          "A photo of a beagle dog with a short coat and floppy ears."
+        ],
+        [
+          "A photo of a bengal cat with a spotted or marbled coat."
+        ],
+        [
+          "A photo of a birman cat with a pointed coat and white paws."
+        ],
+        [
+          "A photo of a bombay cat with a glossy black coat."
+        ],
+        [
+          "A photo of a boxer dog with a short coat and broad muzzle."
+        ],
+        [
+          "A photo of a british shorthair cat with a dense short coat and round face."
+        ],
+        [
+          "A photo of a chihuahua dog with a small body and large upright ears."
+        ],
+        [
+          "A photo of a egyptian mau cat with a naturally spotted coat."
+        ],
+        [
+          "A photo of a english cocker spaniel dog with long ears and a silky coat."
+        ],
+        [
+          "A photo of a english setter dog with a feathered coat with speckled markings."
+        ],
+        [
+          "A photo of a german shorthaired dog with a short coat and athletic body."
+        ],
+        [
+          "A photo of a great pyrenees dog with a large body and thick pale coat."
+        ],
+        [
+          "A photo of a havanese dog with a small body and long silky coat."
+        ],
+        [
+          "A photo of a japanese chin dog with a short muzzle and long silky coat."
+        ],
+        [
+          "A photo of a keeshond dog with a thick coat and curled tail."
+        ],
+        [
+          "A photo of a leonberger dog with a large body and dark facial mask."
+        ],
+        [
+          "A photo of a maine coon cat with a long shaggy coat and bushy tail."
+        ],
+        [
+          "A photo of a miniature pinscher dog with a small body and sleek short coat."
+        ],
+        [
+          "A photo of a newfoundland dog with a large body and thick coat."
+        ],
+        [
+          "A photo of a persian cat with a long coat and round face."
+        ],
+        [
+          "A photo of a pomeranian dog with a fluffy coat and foxlike face."
+        ],
+        [
+          "A photo of a pug dog with a wrinkled face and curled tail."
+        ],
+        [
+          "A photo of a ragdoll cat with a semilong pointed coat."
+        ],
+        [
+          "A photo of a russian blue cat with a short blue gray coat."
+        ],
+        [
+          "A photo of a saint bernard dog with a large body and broad head."
+        ],
+        [
+          "A photo of a samoyed dog with a thick white coat and curled tail."
+        ],
+        [
+          "A photo of a scottish terrier dog with a wiry coat and beard."
+        ],
+        [
+          "A photo of a shiba inu dog with upright ears and a curled tail."
+        ],
+        [
+          "A photo of a siamese cat with a short pointed coat and large ears."
+        ],
+        [
+          "A photo of a sphynx cat with nearly hairless skin and large ears."
+        ],
+        [
+          "A photo of a staffordshire bull terrier dog with a stocky muscular body and short coat."
+        ],
+        [
+          "A photo of a wheaten terrier dog with a soft wheaten colored coat."
+        ],
+        [
+          "A photo of a yorkshire terrier dog with a small body and long silky coat."
+        ]
+      ],
+      "ensemble": [
+        [
+          "A photo of a abyssinian cat.",
+          "A picture of a abyssinian cat.",
+          "A close-up photo of a abyssinian cat.",
+          "A portrait of a abyssinian cat."
+        ],
+        [
+          "A photo of a american bulldog dog.",
+          "A picture of a american bulldog dog.",
+          "A close-up photo of a american bulldog dog.",
+          "A portrait of a american bulldog dog."
+        ],
+        [
+          "A photo of a american pit bull terrier dog.",
+          "A picture of a american pit bull terrier dog.",
+          "A close-up photo of a american pit bull terrier dog.",
+          "A portrait of a american pit bull terrier dog."
+        ],
+        [
+          "A photo of a basset hound dog.",
+          "A picture of a basset hound dog.",
+          "A close-up photo of a basset hound dog.",
+          "A portrait of a basset hound dog."
+        ],
+        [
+          "A photo of a beagle dog.",
+          "A picture of a beagle dog.",
+          "A close-up photo of a beagle dog.",
+          "A portrait of a beagle dog."
+        ],
+        [
+          "A photo of a bengal cat.",
+          "A picture of a bengal cat.",
+          "A close-up photo of a bengal cat.",
+          "A portrait of a bengal cat."
+        ],
+        [
+          "A photo of a birman cat.",
+          "A picture of a birman cat.",
+          "A close-up photo of a birman cat.",
+          "A portrait of a birman cat."
+        ],
+        [
+          "A photo of a bombay cat.",
+          "A picture of a bombay cat.",
+          "A close-up photo of a bombay cat.",
+          "A portrait of a bombay cat."
+        ],
+        [
+          "A photo of a boxer dog.",
+          "A picture of a boxer dog.",
+          "A close-up photo of a boxer dog.",
+          "A portrait of a boxer dog."
+        ],
+        [
+          "A photo of a british shorthair cat.",
+          "A picture of a british shorthair cat.",
+          "A close-up photo of a british shorthair cat.",
+          "A portrait of a british shorthair cat."
+        ],
+        [
+          "A photo of a chihuahua dog.",
+          "A picture of a chihuahua dog.",
+          "A close-up photo of a chihuahua dog.",
+          "A portrait of a chihuahua dog."
+        ],
+        [
+          "A photo of a egyptian mau cat.",
+          "A picture of a egyptian mau cat.",
+          "A close-up photo of a egyptian mau cat.",
+          "A portrait of a egyptian mau cat."
+        ],
+        [
+          "A photo of a english cocker spaniel dog.",
+          "A picture of a english cocker spaniel dog.",
+          "A close-up photo of a english cocker spaniel dog.",
+          "A portrait of a english cocker spaniel dog."
+        ],
+        [
+          "A photo of a english setter dog.",
+          "A picture of a english setter dog.",
+          "A close-up photo of a english setter dog.",
+          "A portrait of a english setter dog."
+        ],
+        [
+          "A photo of a german shorthaired dog.",
+          "A picture of a german shorthaired dog.",
+          "A close-up photo of a german shorthaired dog.",
+          "A portrait of a german shorthaired dog."
+        ],
+        [
+          "A photo of a great pyrenees dog.",
+          "A picture of a great pyrenees dog.",
+          "A close-up photo of a great pyrenees dog.",
+          "A portrait of a great pyrenees dog."
+        ],
+        [
+          "A photo of a havanese dog.",
+          "A picture of a havanese dog.",
+          "A close-up photo of a havanese dog.",
+          "A portrait of a havanese dog."
+        ],
+        [
+          "A photo of a japanese chin dog.",
+          "A picture of a japanese chin dog.",
+          "A close-up photo of a japanese chin dog.",
+          "A portrait of a japanese chin dog."
+        ],
+        [
+          "A photo of a keeshond dog.",
+          "A picture of a keeshond dog.",
+          "A close-up photo of a keeshond dog.",
+          "A portrait of a keeshond dog."
+        ],
+        [
+          "A photo of a leonberger dog.",
+          "A picture of a leonberger dog.",
+          "A close-up photo of a leonberger dog.",
+          "A portrait of a leonberger dog."
+        ],
+        [
+          "A photo of a maine coon cat.",
+          "A picture of a maine coon cat.",
+          "A close-up photo of a maine coon cat.",
+          "A portrait of a maine coon cat."
+        ],
+        [
+          "A photo of a miniature pinscher dog.",
+          "A picture of a miniature pinscher dog.",
+          "A close-up photo of a miniature pinscher dog.",
+          "A portrait of a miniature pinscher dog."
+        ],
+        [
+          "A photo of a newfoundland dog.",
+          "A picture of a newfoundland dog.",
+          "A close-up photo of a newfoundland dog.",
+          "A portrait of a newfoundland dog."
+        ],
+        [
+          "A photo of a persian cat.",
+          "A picture of a persian cat.",
+          "A close-up photo of a persian cat.",
+          "A portrait of a persian cat."
+        ],
+        [
+          "A photo of a pomeranian dog.",
+          "A picture of a pomeranian dog.",
+          "A close-up photo of a pomeranian dog.",
+          "A portrait of a pomeranian dog."
+        ],
+        [
+          "A photo of a pug dog.",
+          "A picture of a pug dog.",
+          "A close-up photo of a pug dog.",
+          "A portrait of a pug dog."
+        ],
+        [
+          "A photo of a ragdoll cat.",
+          "A picture of a ragdoll cat.",
+          "A close-up photo of a ragdoll cat.",
+          "A portrait of a ragdoll cat."
+        ],
+        [
+          "A photo of a russian blue cat.",
+          "A picture of a russian blue cat.",
+          "A close-up photo of a russian blue cat.",
+          "A portrait of a russian blue cat."
+        ],
+        [
+          "A photo of a saint bernard dog.",
+          "A picture of a saint bernard dog.",
+          "A close-up photo of a saint bernard dog.",
+          "A portrait of a saint bernard dog."
+        ],
+        [
+          "A photo of a samoyed dog.",
+          "A picture of a samoyed dog.",
+          "A close-up photo of a samoyed dog.",
+          "A portrait of a samoyed dog."
+        ],
+        [
+          "A photo of a scottish terrier dog.",
+          "A picture of a scottish terrier dog.",
+          "A close-up photo of a scottish terrier dog.",
+          "A portrait of a scottish terrier dog."
+        ],
+        [
+          "A photo of a shiba inu dog.",
+          "A picture of a shiba inu dog.",
+          "A close-up photo of a shiba inu dog.",
+          "A portrait of a shiba inu dog."
+        ],
+        [
+          "A photo of a siamese cat.",
+          "A picture of a siamese cat.",
+          "A close-up photo of a siamese cat.",
+          "A portrait of a siamese cat."
+        ],
+        [
+          "A photo of a sphynx cat.",
+          "A picture of a sphynx cat.",
+          "A close-up photo of a sphynx cat.",
+          "A portrait of a sphynx cat."
+        ],
+        [
+          "A photo of a staffordshire bull terrier dog.",
+          "A picture of a staffordshire bull terrier dog.",
+          "A close-up photo of a staffordshire bull terrier dog.",
+          "A portrait of a staffordshire bull terrier dog."
+        ],
+        [
+          "A photo of a wheaten terrier dog.",
+          "A picture of a wheaten terrier dog.",
+          "A close-up photo of a wheaten terrier dog.",
+          "A portrait of a wheaten terrier dog."
+        ],
+        [
+          "A photo of a yorkshire terrier dog.",
+          "A picture of a yorkshire terrier dog.",
+          "A close-up photo of a yorkshire terrier dog.",
+          "A portrait of a yorkshire terrier dog."
+        ]
+      ]
+    },
+    "aggregation": "normalize-mean-normalize"
+  },
+  "hyperparameters": {
+    "batch_size": 32,
+    "precision": "fp32",
+    "workers": 0,
+    "warmup_batches": 1
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "open_clip_torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "4.57.6",
+    "huggingface_hub": "0.36.2",
+    "numpy": "2.5.5",
+    "datasets": "4.8.5"
+  },
+  "hardware": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "cuda": "13.2",
+    "torch_threads": 8
+  },
+  "run_id": "20261204T013655694214Z_93ff427ff7944f2f8d5598f2e8aeaa4d"
+}

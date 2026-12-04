@@ -1,0 +1,236 @@
+[
+  {
+    "configuration": "validation/clip_b32/class_name",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b32/generic",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b32/species_aware",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b32/description",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b32/ensemble",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b16/class_name",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b16/generic",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b16/species_aware",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b16/description",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/clip_b16/ensemble",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/openclip_b32/class_name",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/openclip_b32/generic",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/openclip_b32/species_aware",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/openclip_b32/description",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/openclip_b32/ensemble",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/siglip_b16/class_name",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/siglip_b16/generic",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/siglip_b16/species_aware",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/siglip_b16/description",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/siglip_b16/ensemble",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/mobileclip_s1/class_name",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/mobileclip_s1/generic",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/mobileclip_s1/species_aware",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/mobileclip_s1/description",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "validation/mobileclip_s1/ensemble",
+    "samples": 736,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/clip_b32/class_name",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/clip_b32/species_aware",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/clip_b32/ensemble",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/clip_b16/class_name",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/clip_b16/species_aware",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/clip_b16/ensemble",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/openclip_b32/class_name",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/openclip_b32/species_aware",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/openclip_b32/ensemble",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/siglip_b16/class_name",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/siglip_b16/species_aware",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/mobileclip_s1/class_name",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/mobileclip_s1/species_aware",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  },
+  {
+    "configuration": "test/mobileclip_s1/ensemble",
+    "samples": 3669,
+    "metrics_recomputed": true,
+    "completed": true
+  }
+]
