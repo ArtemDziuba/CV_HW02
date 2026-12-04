@@ -13,13 +13,34 @@ experiment's notebooks.
   compares five prompt strategies on those embeddings and selects prompts using
   validation macro F1 only.
 
-Both notebooks are supplied **unexecuted**: no experiment results are claimed.
-Install the additional model dependencies listed in the notebooks. Run Experiment
-01 validation before Experiment 02 and paste the exact exported cache paths into
-Experiment 02; cache mismatches fail instead of recomputing image embeddings.
-Final test evaluation is a separate, disabled-by-default step in each notebook.
-Freeze validation choices first, then produce Experiment 01 test caches for the
-final Experiment 02 comparisons. Only Experiments 01 and 02 are implemented here.
+Experiment 01 has been executed on an NVIDIA GeForce RTX 5070 Laptop GPU.
+The validation-selected SigLIP B/16 achieved **94.44% test accuracy** and
+**94.41% macro F1** with the predefined species-aware prompt. See its executed
+notebook and [complete model comparison](experiments/01_zero_shot_benchmark/results/model_comparison.csv).
+The notebook includes repeated latency measurements, paired bootstrap intervals,
+confusion matrices, attention-pooling maps, and a visual review of 50 sampled errors.
+The review is explicitly LLM-assisted, not independently verified human annotation.
+
+Experiment 02 currently contains its predefined prompt protocol; its execution
+uses the exact Experiment 01 cache paths recorded in
+`experiments/01_zero_shot_benchmark/results/execution_manifest.json`.
+Model weights and feature caches stay ignored under `artifacts/`; the run configs,
+metrics, predictions, figures and notebook outputs are tracked. A fresh clone
+must regenerate the ignored caches by running Experiment 01 first.
+Only Experiments 01 and 02 are implemented here.
+
+To reproduce in the locked environment, register the kernel as below, then run:
+
+```bash
+uv run --extra notebook python scripts/execute_notebook.py experiments/01_zero_shot_benchmark/experiment.ipynb
+uv run --extra notebook python scripts/execute_notebook.py experiments/02_prompt_engineering/experiment.ipynb
+```
+
+The runner saves outputs after each cell and preserves failure outputs. Execution
+registries name exact completed runs so interrupted work can reuse them, retaining
+original measurements. With caches absent, Experiment 01 performs new inference.
+Validation decisions are saved before held-out evaluation; test scores must never
+be used to revise models or prompts.
 
 ## Setup and notebook imports
 
@@ -33,7 +54,7 @@ uv run python -m ipykernel install --user --name pet-research --display-name "Pe
 Select that kernel in Jupyter. The editable installation makes `from src...`
 work in nested experiment directories, without absolute paths or `sys.path`
 changes. `uv.lock` fixes dependency versions. The `notebook` extra supplies
-PyTorch and the kernel; individual notebooks may need additional model libraries.
+PyTorch, the kernel, execution tools and all five models' libraries.
 For a specific CUDA build, install the appropriate PyTorch build in this same
 environment. Without uv: `python -m pip install -e ".[test,notebook]"`.
 
