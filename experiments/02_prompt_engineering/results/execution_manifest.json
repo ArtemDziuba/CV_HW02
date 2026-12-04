@@ -1,5 +1,5 @@
 {
-  "selection_file": "experiments/02_prompt_engineering/results/20261204T013700739829Z_4ca99297fa0c40698297441925d6ff00/selection.json",
+  "selection_file": "experiments/02_prompt_engineering/results/20261204T014551291533Z_43af2995f4a64d50bc1810496ef4f92c/selection.json",
   "validation_metrics": [
     "experiments/02_prompt_engineering/results/20261204T012306583724Z_354837ce532f49c3a22ef967c19c7646/validation_metrics.json",
     "experiments/02_prompt_engineering/results/20261204T012307010292Z_288972d2f00044ebbb6b255300f9940d/validation_metrics.json",
@@ -43,5 +43,5 @@
     "experiments/02_prompt_engineering/results/20261204T012329604553Z_73057b53f8f84a5eb1cab5ad7c5d52ad/test_metrics.json",
     "experiments/02_prompt_engineering/results/20261204T012329907985Z_b017d7264d874779b96c4612beef4217/test_metrics.json"
   ],
-  "test_summary": "experiments/02_prompt_engineering/results/20261204T013707720037Z_00461212c0964267b4479b6bd312d2d1/test_comparison.csv"
+  "test_summary": "experiments/02_prompt_engineering/results/20261204T014558001001Z_b2a0d6fb874d4cd38af93199779affdb/test_comparison.csv"
 }
