@@ -1,0 +1,13 @@
+{
+  "model_name": "convnext_tiny",
+  "phase": "train",
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.9577848466981838,
+  "best_checkpoint": "experiments\\03-experiment\\checkpoint\\convnext_tiny_train\\convnext_tiny_best.pt",
+  "training_time_sec": 387.1284561000066,
+  "validation_time_sec": 46.18967279998469,
+  "training_peak_vram_mb": 3719.62841796875,
+  "validation_peak_vram_mb": 833.630859375,
+  "total_parameters": 27848581,
+  "trainable_parameters": 27848581
+}

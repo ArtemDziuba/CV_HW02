@@ -1,0 +1,13 @@
+{
+  "model_name": "mobilenet_v3_large",
+  "phase": "train",
+  "best_epoch": 10,
+  "best_validation_macro_f1": 0.9255827198981648,
+  "best_checkpoint": "experiments\\03-experiment\\checkpoint\\mobilenet_v3_large_train\\mobilenet_v3_large_best.pt",
+  "training_time_sec": 158.75809609999123,
+  "validation_time_sec": 33.03842949999671,
+  "training_peak_vram_mb": 1441.962890625,
+  "validation_peak_vram_mb": 321.2412109375,
+  "total_parameters": 4249429,
+  "trainable_parameters": 4249429
+}

@@ -1,0 +1,13 @@
+{
+  "model_name": "alexnet",
+  "phase": "train",
+  "best_epoch": 1,
+  "best_validation_macro_f1": 0.7028095060547518,
+  "best_checkpoint": "experiments\\03-experiment\\checkpoint\\alexnet_train_1_epoch\\alexnet_best.pt",
+  "training_time_sec": 19.061432200003765,
+  "validation_time_sec": 4.1395583000121405,
+  "training_peak_vram_mb": 1128.04736328125,
+  "validation_peak_vram_mb": 975.3466796875,
+  "total_parameters": 57155429,
+  "trainable_parameters": 57155429
+}

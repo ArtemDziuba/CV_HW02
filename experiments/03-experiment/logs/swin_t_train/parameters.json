@@ -1,0 +1,6 @@
+{
+  "model_name": "swin_t",
+  "phase": "train",
+  "total_parameters": 27547807,
+  "trainable_parameters": 27547807
+}

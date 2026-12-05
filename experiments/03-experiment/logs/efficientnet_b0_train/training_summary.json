@@ -1,0 +1,13 @@
+{
+  "model_name": "efficientnet_b0",
+  "phase": "train",
+  "best_epoch": 10,
+  "best_validation_macro_f1": 0.933443563251636,
+  "best_checkpoint": "experiments\\03-experiment\\checkpoint\\efficientnet_b0_train\\efficientnet_b0_best.pt",
+  "training_time_sec": 214.01050530002976,
+  "validation_time_sec": 40.8973563999898,
+  "training_peak_vram_mb": 2803.89404296875,
+  "validation_peak_vram_mb": 419.27783203125,
+  "total_parameters": 4054945,
+  "trainable_parameters": 4054945
+}

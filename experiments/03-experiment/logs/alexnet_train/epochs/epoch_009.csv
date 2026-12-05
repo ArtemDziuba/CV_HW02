@@ -1,0 +1,2 @@
+model_name,phase,epoch,train_loss,val_loss,train_accuracy,val_accuracy,train_macro_f1,val_macro_f1,learning_rate,epoch_time_sec,training_time_sec,validation_time_sec,training_peak_vram_mb,validation_peak_vram_mb
+alexnet,train,9,0.09315132420591038,0.8248250238273455,0.9694293478260869,0.7758152173913043,0.9694915571808251,0.7774499692768895,0.0001,17.413944000014453,14.343345800007228,3.0705982000072254,1128.04736328125,975.3466796875

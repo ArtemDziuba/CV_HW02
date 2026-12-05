@@ -1,0 +1,6 @@
+{
+  "model_name": "alexnet",
+  "phase": "train",
+  "total_parameters": 57155429,
+  "trainable_parameters": 57155429
+}

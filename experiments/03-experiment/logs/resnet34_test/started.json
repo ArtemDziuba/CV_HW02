@@ -1,0 +1,6 @@
+{
+  "model_name": "resnet34",
+  "phase": "test",
+  "status": "started",
+  "time_utc": "2026-12-03T13:51:58.265934+00:00"
+}

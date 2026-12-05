@@ -8,9 +8,10 @@ from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
+import re
+import shutil
 import time
 from typing import Any, Iterator
-from uuid import uuid4
 
 import numpy as np
 import pandas as pd
@@ -19,11 +20,11 @@ TRAINING_MODES = {
     "zero_shot", "linear_probe", "partial_fine_tuning", "full_fine_tuning", "from_scratch"
 }
 HISTORY_COLUMNS = [
-    "run_id", "epoch", "train_loss", "val_loss", "train_accuracy", "val_accuracy",
+    "model_name", "phase", "epoch", "train_loss", "val_loss", "train_accuracy", "val_accuracy",
     "train_macro_f1", "val_macro_f1", "learning_rate", "epoch_time_sec",
 ]
 METRIC_COLUMNS = [
-    "run_id", "experiment_id", "model_name", "checkpoint_id", "initialization", "training_mode",
+    "model_name", "phase", "experiment_id", "checkpoint_id", "initialization", "training_mode",
     "seed", "split", "dataset_revision", "dataset_split_id", "num_train_samples",
     "num_validation_samples", "accuracy", "macro_precision", "macro_recall", "macro_f1",
     "top5_accuracy", "training_time_sec", "feature_extraction_time_sec", "inference_time_sec",
@@ -54,11 +55,6 @@ def _plain(value: Any) -> Any:
     return value
 
 
-def create_run_id() -> str:
-    """Return a timestamp plus random UUID; safe across processes and notebooks."""
-    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ_") + uuid4().hex
-
-
 def save_run_config(config: Mapping[str, Any], path: str | Path) -> None:
     """Save flexible JSON configuration without replacing any existing file."""
     value = _plain(config)
@@ -77,28 +73,34 @@ def save_run_metadata(metadata: Mapping[str, Any], path: str | Path) -> None:
 
 
 def create_run(
-    output_dir: str | Path, config: Mapping[str, Any], *, run_id: str | None = None
+    output_dir: str | Path, config: Mapping[str, Any], *, overwrite: bool = False
 ) -> Path:
-    """Reserve a unique run directory and persist its config and started status.
+    """Create <model_name>_<phase> and save its config and started status.
 
-    Existing directories, even empty/failed ones, are never reused. A hard-killed
-    process leaves its started record and directory as evidence of interruption.
+    phase must be train, eval or test. No identifiers or suffixes are generated.
+    Existing directories raise unless overwrite=True explicitly replaces their
+    contents. Do not run the same model/phase concurrently in one output_dir.
     """
-    identifier = create_run_id() if run_id is None else run_id
-    if not isinstance(identifier, str) or not identifier or identifier in (".", "..") or any(
-        char in identifier for char in '/\\:'
-    ):
-        raise ValueError("run_id must be a nonempty directory name.")
-    if "run_id" in config and config["run_id"] != identifier:
-        raise ValueError("Configuration run_id differs from the reserved run ID.")
-    # Validate serialization before reserving the run directory.
+    model = config.get("model_name")
+    phase = config.get("phase")
+    if not isinstance(model, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", model):
+        raise ValueError("model_name must be a nonempty name using letters, digits, underscores, dots or hyphens.")
+    if phase not in ("train", "eval", "test"):
+        raise ValueError("phase must be train, eval or test.")
+    if config.get("training_mode") is not None and config["training_mode"] not in TRAINING_MODES:
+        raise ValueError("Unknown training_mode.")
     json.dumps(_plain(config), allow_nan=False)
-    root = Path(output_dir)
+    root = Path(output_dir).resolve()
     root.mkdir(parents=True, exist_ok=True)
-    run = root / identifier
+    run = root / f"{model.lower()}_{phase}"
+    if run.is_symlink() or run.resolve().parent != root:
+        raise ValueError("The model/phase directory must be directly inside output_dir.")
+    if run.exists() and overwrite:
+        shutil.rmtree(run)
     run.mkdir(exist_ok=False)
-    save_run_metadata({"run_id": identifier, "status": "started", "time_utc": _utc()}, run / "started.json")
-    save_run_config({**config, "run_id": identifier}, run / "config.json")
+    save_run_metadata({"model_name": model, "phase": phase, "status": "started", "time_utc": _utc()},
+                      run / "started.json")
+    save_run_config(config, run / "config.json")
     return run
 
 
@@ -108,23 +110,25 @@ def _utc() -> str:
 
 @contextmanager
 def logged_run(
-    output_dir: str | Path, config: Mapping[str, Any], *, run_id: str | None = None
+    output_dir: str | Path, config: Mapping[str, Any], *, overwrite: bool = False
 ) -> Iterator[Path]:
-    """Create a run and retain completed/failed status, including KeyboardInterrupt.
+    """Log a named model/phase, recording errors including KeyboardInterrupt.
 
     Exceptions are recorded and re-raised. No artificial epoch history is created.
     Use one context around the notebook run, or create_run plus explicit metadata
     when execution spans several separately executed cells.
     """
-    run = create_run(output_dir, config, run_id=run_id)
+    run = create_run(output_dir, config, overwrite=overwrite)
     try:
         yield run
     except BaseException as exc:
-        save_run_metadata({"run_id": run.name, "status": "failed", "time_utc": _utc(),
+        save_run_metadata({"model_name": config["model_name"], "phase": config["phase"],
+                           "status": "failed", "time_utc": _utc(),
                            "error_type": type(exc).__name__, "error": str(exc)}, run / "failed.json")
         raise
     else:
-        save_run_metadata({"run_id": run.name, "status": "completed", "time_utc": _utc()}, run / "completed.json")
+        save_run_metadata({"model_name": config["model_name"], "phase": config["phase"],
+                           "status": "completed", "time_utc": _utc()}, run / "completed.json")
 
 
 def _records(value: Any) -> list[dict]:
@@ -172,31 +176,35 @@ def _table(records: list[dict], path: str | Path, columns: list[str]) -> None:
 def save_training_history(history: Any, path: str | Path) -> None:
     """Export epoch records plus optional columns; non-applicable columns are null."""
     records = _records(history)
-    _required(records, ("run_id", "epoch"))
+    _required(records, ("model_name", "phase", "epoch"))
     seen = set()
     for row in records:
         if isinstance(row["epoch"], bool) or not isinstance(row["epoch"], int) or row["epoch"] < 0:
             raise ValueError("epoch must be a nonnegative integer.")
-        key = (row["run_id"], row["epoch"])
+        if row["phase"] != "train":
+            raise ValueError("Training history requires phase='train'.")
+        key = (row["model_name"], row["epoch"])
         if key in seen:
-            raise ValueError("Duplicate run/epoch in training history.")
+            raise ValueError("Duplicate model/epoch in training history.")
         seen.add(key)
     _table(records, path, HISTORY_COLUMNS)
 
 
 def save_metrics(metrics: Any, path: str | Path) -> None:
-    """Export one record per (run_id, split); JSON preserves nested evaluation data."""
+    """Export one record per model/phase/split; JSON preserves nested evaluation data."""
     records = _records(metrics)
-    _required(records, ("run_id", "split"))
+    _required(records, ("model_name", "phase", "split"))
     seen = set()
     for row in records:
         if row["split"] not in ("train", "validation", "test"):
             raise ValueError("split must be train, validation or test.")
         if row.get("training_mode") is not None and row["training_mode"] not in TRAINING_MODES:
             raise ValueError("Unknown training_mode.")
-        key = (row["run_id"], row["split"])
+        if row["phase"] not in ("train", "eval", "test"):
+            raise ValueError("phase must be train, eval or test.")
+        key = (row["model_name"], row["phase"], row["split"])
         if key in seen:
-            raise ValueError("Duplicate result for the same run and evaluated split.")
+            raise ValueError("Duplicate result for the same model, phase and evaluated split.")
         seen.add(key)
     _table(records, path, METRIC_COLUMNS)
 
@@ -210,21 +218,23 @@ def save_predictions(predictions: Any, path: str | Path, *, num_classes: int = 3
     if isinstance(num_classes, bool) or not isinstance(num_classes, int) or num_classes < 2:
         raise ValueError("num_classes must be an integer >= 2.")
     records = _records(predictions)
-    fields = ("run_id", "sample_id", "split", "true_label", "predicted_label")
+    fields = ("model_name", "phase", "sample_id", "split", "true_label", "predicted_label")
     _required(records, fields)
     seen = set()
     for row in records:
         if row["split"] not in ("train", "validation", "test"):
             raise ValueError("split must be train, validation or test.")
-        for field in ("run_id", "sample_id"):
+        if row["phase"] not in ("train", "eval", "test"):
+            raise ValueError("phase must be train, eval or test.")
+        for field in ("model_name", "sample_id"):
             if not isinstance(row[field], str):
                 raise ValueError(f"{field} must be a string.")
         for field in ("true_label", "predicted_label"):
             if isinstance(row[field], bool) or not isinstance(row[field], int) or not 0 <= row[field] < num_classes:
                 raise ValueError(f"{field} must be a valid integer class index.")
-        key = (row["run_id"], row["split"], row["sample_id"])
+        key = (row["model_name"], row["phase"], row["split"], row["sample_id"])
         if key in seen:
-            raise ValueError("Duplicate sample prediction within a run/split.")
+            raise ValueError("Duplicate sample prediction within a model/phase/split.")
         seen.add(key)
         score_type = row.get("score_type")
         if score_type is not None and score_type not in ("logits", "probabilities", "similarity"):

@@ -1,0 +1,6 @@
+{
+  "model_name": "efficientnet_b0",
+  "phase": "train",
+  "total_parameters": 4054945,
+  "trainable_parameters": 4054945
+}

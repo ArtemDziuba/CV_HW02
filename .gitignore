@@ -28,5 +28,6 @@ data/splits/*
 *.pth
 *.ckpt
 *.safetensors
+experiments/03-experiment/checkpoint/
 
 # Configs, metrics, logs and figures remain trackable.

@@ -1,0 +1,6 @@
+{
+  "model_name": "convnext_tiny",
+  "phase": "eval",
+  "status": "started",
+  "time_utc": "2026-12-02T16:34:01.541516+00:00"
+}

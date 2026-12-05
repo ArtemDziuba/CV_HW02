@@ -1,0 +1,2 @@
+model_name,phase,epoch,train_loss,val_loss,train_accuracy,val_accuracy,train_macro_f1,val_macro_f1,learning_rate,epoch_time_sec,training_time_sec,validation_time_sec,training_peak_vram_mb,validation_peak_vram_mb
+resnet50,train,6,0.03872704993852455,0.2173819800271936,0.9918478260869565,0.9334239130434783,0.991847348958023,0.9330452938758511,0.0001,32.02291040000273,27.82323229999747,4.199678100005258,2966.76708984375,725.48974609375

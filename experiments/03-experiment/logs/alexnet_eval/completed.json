@@ -1,0 +1,6 @@
+{
+  "model_name": "alexnet",
+  "phase": "eval",
+  "status": "completed",
+  "time_utc": "2026-12-02T16:08:03.593625+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "model_name": "efficientnet_b0",
+  "phase": "eval",
+  "status": "started",
+  "time_utc": "2026-12-02T16:22:44.937987+00:00"
+}

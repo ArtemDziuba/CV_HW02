@@ -1,0 +1,6 @@
+{
+  "model_name": "mobilenet_v3_large",
+  "phase": "train",
+  "total_parameters": 4249429,
+  "trainable_parameters": 4249429
+}

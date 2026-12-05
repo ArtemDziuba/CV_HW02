@@ -1,0 +1,13 @@
+{
+  "model_name": "swin_t",
+  "phase": "train",
+  "best_epoch": 7,
+  "best_validation_macro_f1": 0.9454557864034772,
+  "best_checkpoint": "experiments\\03-experiment\\checkpoint\\swin_t_train\\swin_t_best.pt",
+  "training_time_sec": 346.48192689999996,
+  "validation_time_sec": 52.3782275999838,
+  "training_peak_vram_mb": 3645.9931640625,
+  "validation_peak_vram_mb": 909.126953125,
+  "total_parameters": 27547807,
+  "trainable_parameters": 27547807
+}

@@ -1,0 +1,6 @@
+{
+  "model_name": "resnet34",
+  "phase": "train",
+  "total_parameters": 21303653,
+  "trainable_parameters": 21303653
+}

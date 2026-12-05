@@ -119,7 +119,7 @@ from src.experiment_logging import (
 output_dir = Path("results")
 loader = DataLoader(validation, batch_size=32, shuffle=False)
 config = {
-    "experiment_id": "01", "model_name": model_name,
+    "experiment_id": "01", "model_name": model_name, "phase": "eval",
     "checkpoint_id": checkpoint_id, "initialization": "pretrained",
     "training_mode": "zero_shot", "seed": 42,
     "dataset_revision": DATASET_REVISION,
@@ -136,14 +136,14 @@ with logged_run(output_dir, config) as run:
         y_true, y_pred, scores, sample_ids = infer_in_notebook(loader)
     metrics = evaluate_predictions(y_true, y_pred, scores)
     save_metrics({
-        **config, **metrics, "run_id": run.name, "split": "validation",
+        **config, **metrics, "split": "validation",
         "training_time_sec": None, "feature_extraction_time_sec": None,
         "inference_time_sec": inference["duration_sec"],
         "peak_vram_mb": inference["peak_vram_mb"],
         "num_inference_samples": len(y_true), "status": "completed",
     }, run / "validation_metrics.json")
     save_predictions([
-        {"run_id": run.name, "sample_id": sample_id, "split": "validation",
+        {"model_name": model_name, "phase": "eval", "sample_id": sample_id, "split": "validation",
          "true_label": int(truth), "predicted_label": int(prediction),
          "class_scores": row_scores, "score_type": "similarity"}
         for sample_id, truth, prediction, row_scores in zip(sample_ids, y_true, y_pred, scores)
@@ -155,12 +155,21 @@ Set `score_type` to the actual notebook output: `logits`, `probabilities`, or
 and reserved for probability values. Probability score vectors must be normalized;
 raw similarities and logits must retain their own score type.
 
-Each run gets a UUID-based directory, `config.json` and `started.json`; the context
+Directories use only the model name and phase, such as `alexnet_train` and
+`alexnet_eval`. Held-out test evaluations use `alexnet_test`. Configurations require
+`model_name` and `phase` (`train`, `eval` or `test`).
+There are no generated execution identifiers, timestamps or random suffixes in
+directory names. Each directory contains `config.json` and `started.json`; the context
 adds `completed.json` or `failed.json` and re-raises errors, including interrupts.
 A killed kernel leaves the started record for later reconciliation. For runs
 spanning separate cells, use `create_run(output_dir, config)` and save explicit
-completion/failure metadata with `save_run_metadata`. Never reuse a run directory.
-All export functions refuse to overwrite existing files. Save training histories
+completion/failure metadata with `save_run_metadata`. Existing directories raise
+by default. Pass `overwrite=True` to `create_run` or `logged_run` to explicitly
+replace the contents of the same model/phase directory, including stale status
+and epoch files. The AlexNet notebook uses this option for repeat execution.
+Use a separate human-named output directory when retaining another configuration
+or seed. Do not run the same model/phase concurrently in the same output directory.
+Individual export functions refuse to overwrite existing files. Save training histories
 once at completion, or use distinct epoch/shard filenames for incremental saves.
 
 Output conventions:
@@ -170,11 +179,11 @@ Output conventions:
   JSON/Parquet), with common loss/accuracy/F1/LR/time columns and extra columns.
   Zero-shot runs need no history file.
 - Final metrics: `save_metrics(records, path)` writes JSON/CSV/Parquet with one
-  record per run and evaluated split. JSON preserves nested per-class metrics and
+  record per model, phase and evaluated split. JSON preserves nested per-class metrics and
   confusion matrices; CSV encodes nested fields as JSON strings. Use distinct
   files per split in each run. Combining files across runs is notebook work.
 - Individual predictions: `save_predictions(records, path)` writes Parquet
-  (recommended), JSON or CSV. Required columns are run ID, sample ID, split, true
+  (recommended), JSON or CSV. Required columns are model name, phase, sample ID, split, true
   label and predicted label; all 37 scores, their type and other fields are optional.
   Parquet preserves native score lists.
 - Unavailable values: JSON/Parquet nulls or empty CSV cells. Measurements are never

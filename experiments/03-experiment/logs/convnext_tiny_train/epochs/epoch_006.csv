@@ -1,0 +1,2 @@
+model_name,phase,epoch,train_loss,val_loss,train_accuracy,val_accuracy,train_macro_f1,val_macro_f1,learning_rate,epoch_time_sec,training_time_sec,validation_time_sec,training_peak_vram_mb,validation_peak_vram_mb
+convnext_tiny,train,6,0.036179306785292596,0.21200158009710518,0.9955842391304348,0.9415760869565217,0.9956070779447841,0.9409179215783517,0.0001,43.55688450000889,38.84774990000005,4.709134600008838,3719.62841796875,833.630859375

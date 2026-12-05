@@ -1,0 +1,2 @@
+model_name,phase,epoch,train_loss,val_loss,train_accuracy,val_accuracy,train_macro_f1,val_macro_f1,learning_rate,epoch_time_sec,training_time_sec,validation_time_sec,training_peak_vram_mb,validation_peak_vram_mb
+swin_t,train,4,0.11827666966406547,0.270866647929601,0.9680706521739131,0.9157608695652174,0.9680198358108422,0.9160989170038845,0.0001,39.52367679998861,34.25458139998955,5.26909539999906,3645.9931640625,909.126953125

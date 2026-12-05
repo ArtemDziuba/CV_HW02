@@ -1,0 +1,13 @@
+{
+  "model_name": "resnet50",
+  "phase": "train",
+  "best_epoch": 8,
+  "best_validation_macro_f1": 0.9445478798011375,
+  "best_checkpoint": "experiments\\03-experiment\\checkpoint\\resnet50_train\\resnet50_best.pt",
+  "training_time_sec": 279.02958089996537,
+  "validation_time_sec": 42.83898670002236,
+  "training_peak_vram_mb": 2966.76708984375,
+  "validation_peak_vram_mb": 725.48974609375,
+  "total_parameters": 23583845,
+  "trainable_parameters": 23583845
+}

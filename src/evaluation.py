@@ -116,7 +116,7 @@ def aggregate_results(
     if not results:
         raise ValueError("At least one run is required.")
     configuration_fields = {
-        "experiment_id", "model_name", "checkpoint_id", "initialization", "training_mode",
+        "experiment_id", "model_name", "phase", "checkpoint_id", "initialization", "training_mode",
         "dataset_revision", "split_id", "dataset_split_id", "split", "num_train_samples",
         "num_validation_samples", "hyperparameters", "prompt_config", "images_per_class",
         "unfrozen_layers", "epochs", "batch_size",

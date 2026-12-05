@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from src.experiment_logging import (
-    create_run, create_run_id, logged_run, measure_operation, save_metrics,
+    create_run, logged_run, measure_operation, save_metrics,
     save_predictions, save_run_config, save_run_metadata, save_training_history,
 )
 
@@ -30,30 +30,72 @@ def test_config_round_trip_and_exclusive_write(tmp_path):
         save_run_config({"training_mode": "unknown"}, tmp_path / "bad.json")
 
 
-def test_run_reservation_and_failure_lifecycle(tmp_path):
-    assert len({create_run_id() for _ in range(100)}) == 100
-    run = create_run(tmp_path, {"seed": 42}, run_id="reserved")
-    assert json.loads((run / "config.json").read_text())["run_id"] == "reserved"
+def test_model_phase_names_and_failure_lifecycle(tmp_path):
+    config = {"model_name": "alexnet", "phase": "train", "seed": 42}
+    run = create_run(tmp_path, config)
+    assert run.name == "alexnet_train"
+    assert json.loads((run / "config.json").read_text()) == config
     assert json.loads((run / "started.json").read_text())["status"] == "started"
     with pytest.raises(FileExistsError):
-        create_run(tmp_path, {}, run_id="reserved")
+        create_run(tmp_path, config)
     for bad in ("../other", "", "..", "a/b", "C:\\other"):
         with pytest.raises(ValueError):
-            create_run(tmp_path, {}, run_id=bad)
-    with logged_run(tmp_path, {"training_mode": "zero_shot"}) as completed:
+            create_run(tmp_path, {"model_name": bad, "phase": "train"})
+    with logged_run(tmp_path, {"model_name": "alexnet", "phase": "eval", "training_mode": "zero_shot"}) as completed:
         assert (completed / "config.json").is_file()
     assert (completed / "completed.json").exists()
     assert not (completed / "history.csv").exists()
+    assert completed.name == "alexnet_eval"
     with pytest.raises(KeyboardInterrupt):
-        with logged_run(tmp_path, {}, run_id="interrupted"):
+        with logged_run(tmp_path, {"model_name": "interrupted", "phase": "train"}):
             raise KeyboardInterrupt("stop")
-    failed = json.loads((tmp_path / "interrupted" / "failed.json").read_text())
+    failed = json.loads((tmp_path / "interrupted_train" / "failed.json").read_text())
     assert failed["status"] == "failed" and failed["error_type"] == "KeyboardInterrupt"
+
+
+def test_explicit_overwrite_clears_stale_files_only_for_selected_model_phase(tmp_path):
+    config = {"model_name": "alexnet", "phase": "train"}
+    with logged_run(tmp_path, config) as train:
+        (train / "old_history.csv").write_text("old data")
+    with logged_run(tmp_path, {"model_name": "alexnet", "phase": "eval"}) as evaluation:
+        pass
+    with pytest.raises(RuntimeError):
+        with logged_run(tmp_path, config, overwrite=True) as repeated:
+            assert repeated == train
+            assert not (train / "old_history.csv").exists()
+            assert not (train / "completed.json").exists()
+            raise RuntimeError("new attempt failed")
+    assert (train / "failed.json").exists()
+    assert not (train / "completed.json").exists()
+    assert (evaluation / "completed.json").exists()
+
+
+def test_invalid_config_cannot_clear_existing_outputs(tmp_path):
+    config = {"model_name": "alexnet", "phase": "train"}
+    original = create_run(tmp_path, config)
+    with pytest.raises(ValueError, match="training_mode"):
+        create_run(tmp_path, {**config, "training_mode": "bad"}, overwrite=True)
+    assert json.loads((original / "config.json").read_text()) == config
+    for bad in (None, "training", "", "other"):
+        with pytest.raises(ValueError, match="phase"):
+            create_run(tmp_path, {"model_name": "alexnet", "phase": bad})
+
+
+def test_test_phase_uses_model_test_directory_and_exports(tmp_path):
+    config = {"model_name": "alexnet", "phase": "test"}
+    with logged_run(tmp_path, config) as output:
+        assert output.name == "alexnet_test"
+        save_metrics({**config, "split": "test", "accuracy": 0.9}, output / "metrics.json")
+        save_predictions([{**config, "split": "test", "sample_id": "pet/example",
+                           "true_label": 0, "predicted_label": 0}], output / "predictions.parquet")
+    assert json.loads((output / "completed.json").read_text())["phase"] == "test"
+    assert json.loads((output / "metrics.json").read_text())[0]["split"] == "test"
+    assert pd.read_parquet(output / "predictions.parquet")["phase"].tolist() == ["test"]
 
 
 @pytest.mark.parametrize("extension", ["json", "csv", "parquet"])
 def test_metrics_round_trip_and_no_overwrite(tmp_path, extension):
-    record = {"run_id": "a", "experiment_id": "05", "split": "validation", "accuracy": 0.7,
+    record = {"model_name": "alexnet", "phase": "eval", "experiment_id": "05", "split": "validation", "accuracy": 0.7,
               "training_mode": "linear_probe", "images_per_class": 5,
               "seed": 42, "status": "completed", "extra": "preserved"}
     path = tmp_path / "results" / f"metrics.{extension}"
@@ -74,8 +116,8 @@ def test_metrics_round_trip_and_no_overwrite(tmp_path, extension):
 
 
 def test_training_history(tmp_path):
-    history = [{"run_id": "a", "epoch": 1, "train_loss": 0.6, "gradient_norm": 3},
-               {"run_id": "a", "epoch": 2, "val_loss": 0.4, "gradient_norm": 2}]
+    history = [{"model_name": "alexnet", "phase": "train", "epoch": 1, "train_loss": 0.6, "gradient_norm": 3},
+               {"model_name": "alexnet", "phase": "train", "epoch": 2, "val_loss": 0.4, "gradient_norm": 2}]
     path = tmp_path / "logs" / "history.csv"
     save_training_history(history, path)
     frame = pd.read_csv(path)
@@ -86,7 +128,7 @@ def test_training_history(tmp_path):
 
 
 def _prediction(**extra):
-    return {"run_id": "a", "sample_id": "pet/image_1", "split": "test", "true_label": 0,
+    return {"model_name": "alexnet", "phase": "eval", "sample_id": "pet/image_1", "split": "test", "true_label": 0,
             "predicted_label": 1, "class_scores": np.arange(37), "score_type": "similarity", **extra}
 
 
