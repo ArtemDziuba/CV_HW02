@@ -1,9 +1,54 @@
 # Oxford-IIIT Pet: zero-shot vs trained
 
-The research plan is in `experiments.md`; the assignment requirements are in
+The local research plan is in `data/experiments.md`; the assignment requirements are in
 `assignment.md`. Shared code covers dataset management, evaluation and logging.
 Model loading, transforms, prompts, training, embeddings and plots stay in each
 experiment's notebooks.
+
+## Experiment notebooks
+
+- [Experiment 01: zero-shot model benchmark](experiments/01_zero_shot_benchmark/experiment.ipynb)
+  compares five frozen, pinned checkpoints and exports reusable image embeddings.
+- [Experiment 02: prompt engineering](experiments/02_prompt_engineering/experiment.ipynb)
+  compares five prompt strategies on those embeddings and selects prompts using
+  validation macro F1 only.
+
+Experiment 01 has been executed on an NVIDIA GeForce RTX 5070 Laptop GPU.
+The validation-selected SigLIP B/16 achieved **94.44% test accuracy** and
+**94.41% macro F1** with the predefined species-aware prompt. See its executed
+notebook and [complete model comparison](experiments/01_zero_shot_benchmark/results/model_comparison.csv).
+The notebook includes repeated latency measurements, paired bootstrap intervals,
+confusion matrices, attention-pooling maps, and a visual review of 50 sampled errors.
+The review is explicitly LLM-assisted, not independently verified human annotation.
+
+Experiment 02 is also executed: **25 validation** and **14 unique test** prompt
+configurations. Ensembles won validation selection for four models; SigLIP retained
+the predefined species-aware prompt and remains the overall winner. Added breed
+descriptions reduced validation accuracy against species-aware prompts in all five
+models. The [held-out prompt table](experiments/02_prompt_engineering/results/test_comparison.csv)
+and [paired intervals](experiments/02_prompt_engineering/results/paired_accuracy_intervals.csv)
+show that ensemble gains over species context are small (0.14–0.49 percentage
+points), with most intervals including zero. All species-aware cached predictions
+and logits exactly match Experiment 01. Selection uses 736 distinct validation
+labels; no target training examples are used to fit weights.
+
+Model weights and feature caches stay ignored under `artifacts/`; the run configs,
+metrics, predictions, figures and notebook outputs are tracked. A fresh clone
+must regenerate the ignored caches by running Experiment 01 first.
+Only Experiments 01 and 02 are implemented here.
+
+To reproduce in the locked environment, register the kernel as below, then run:
+
+```bash
+uv run --extra notebook python scripts/execute_notebook.py experiments/01_zero_shot_benchmark/experiment.ipynb
+uv run --extra notebook python scripts/execute_notebook.py experiments/02_prompt_engineering/experiment.ipynb
+```
+
+The runner saves outputs after each cell and preserves failure outputs. Execution
+registries name exact completed runs so interrupted work can reuse them, retaining
+original measurements. With caches absent, Experiment 01 performs new inference.
+Validation decisions are saved before held-out evaluation; test scores must never
+be used to revise models or prompts.
 
 ## Setup and notebook imports
 
@@ -11,13 +56,13 @@ From the repository root, install the isolated environment and editable package:
 
 ```powershell
 uv sync --extra test --extra notebook
-uv run python -m ipykernel install --user --name pet-research --display-name "Pet research"
+uv run --extra notebook python -m ipykernel install --user --name pet-research --display-name "Pet research"
 ```
 
 Select that kernel in Jupyter. The editable installation makes `from src...`
 work in nested experiment directories, without absolute paths or `sys.path`
 changes. `uv.lock` fixes dependency versions. The `notebook` extra supplies
-PyTorch and the kernel; individual notebooks may need additional model libraries.
+PyTorch, the kernel, execution tools and all five models' libraries.
 For a specific CUDA build, install the appropriate PyTorch build in this same
 environment. Without uv: `python -m pip install -e ".[test,notebook]"`.
 

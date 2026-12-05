@@ -1,0 +1,42 @@
+{
+  "validation/clip_b32": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005006019008Z_258ddbeb5d91449fb943d8c3c7e6085a/validation_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/clip_b32/20261204T005006019008Z_258ddbeb5d91449fb943d8c3c7e6085a/validation.npz"
+  },
+  "validation/clip_b16": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005013664385Z_3f9e3014405248dfac8ad3039680627f/validation_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/clip_b16/20261204T005013664385Z_3f9e3014405248dfac8ad3039680627f/validation.npz"
+  },
+  "validation/openclip_b32": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005026257201Z_63982c8041c94304b1db4ca91181d7a8/validation_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/openclip_b32/20261204T005026257201Z_63982c8041c94304b1db4ca91181d7a8/validation.npz"
+  },
+  "validation/siglip_b16": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04/validation_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/siglip_b16/20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04/validation.npz"
+  },
+  "validation/mobileclip_s1": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005046114567Z_d4afcdd7d56f4819908bcfa437d1983b/validation_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/mobileclip_s1/20261204T005046114567Z_d4afcdd7d56f4819908bcfa437d1983b/validation.npz"
+  },
+  "test/clip_b32": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005056674712Z_930f2bdf748c49cf832c14b6deecb82c/test_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/clip_b32/20261204T005056674712Z_930f2bdf748c49cf832c14b6deecb82c/test.npz"
+  },
+  "test/clip_b16": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005126406725Z_6fde390705e44c67b63d05f1c483eff0/test_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/clip_b16/20261204T005126406725Z_6fde390705e44c67b63d05f1c483eff0/test.npz"
+  },
+  "test/openclip_b32": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005224878551Z_e3319df3041447cd93f4ea70c6b48d07/test_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/openclip_b32/20261204T005224878551Z_e3319df3041447cd93f4ea70c6b48d07/test.npz"
+  },
+  "test/siglip_b16": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005254088059Z_8d3342be9dea4e3093ae58f22232c9d5/test_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/siglip_b16/20261204T005254088059Z_8d3342be9dea4e3093ae58f22232c9d5/test.npz"
+  },
+  "test/mobileclip_s1": {
+    "metrics": "experiments/01_zero_shot_benchmark/results/20261204T005351058827Z_fe1441dabeef40f2afb7e3b8fa724e04/test_metrics.json",
+    "cache": "experiments/01_zero_shot_benchmark/artifacts/mobileclip_s1/20261204T005351058827Z_fe1441dabeef40f2afb7e3b8fa724e04/test.npz"
+  }
+}

@@ -1,0 +1,51 @@
+review_index,test_index,sample_id,true_breed,predicted_breed,primary_category,reason
+0,1074,timm/oxford-iiit-pet/Birman_193,birman,ragdoll,look_alike_breeds,"Dark facial points, blue eyes and white paws on a fluffy cream coat resemble the predicted Ragdoll."
+1,1497,timm/oxford-iiit-pet/Birman_77,birman,ragdoll,look_alike_breeds,"Reclining cat has a dark mask, blue eyes and white mittens shared by Birman and Ragdoll appearances."
+2,1237,timm/oxford-iiit-pet/Birman_54,birman,ragdoll,look_alike_breeds,"Pale pointed face, blue eyes and white front paws provide overlapping Birman/Ragdoll cues."
+3,276,timm/oxford-iiit-pet/British_Shorthair_92,british_shorthair,russian_blue,look_alike_breeds,Solid blue-gray short coat and upright ears resemble Russian Blue despite the round yellow eyes.
+4,3635,timm/oxford-iiit-pet/leonberger_193,leonberger,keeshond,look_alike_breeds,"Dark fluffy coat, pale eye markings and a compact reclining silhouette resemble a Keeshond."
+5,3586,timm/oxford-iiit-pet/boxer_200,boxer,american_bulldog,look_alike_breeds,White coat and broad short muzzle resemble an American Bulldog in this sideways resting pose.
+6,2027,timm/oxford-iiit-pet/Persian_221,persian,ragdoll,atypical_appearance,"White cat has a relatively projecting muzzle and little visible facial flattening, weakening the expected Persian facial cue."
+7,2412,timm/oxford-iiit-pet/staffordshire_bull_terrier_54,staffordshire_bull_terrier,american_pit_bull_terrier,look_alike_breeds,"Brindle short coat, broad head and folded ears overlap with American Pit Bull Terrier features."
+8,859,timm/oxford-iiit-pet/english_setter_22,english_setter,english_cocker_spaniel,look_alike_breeds,Long wavy golden ear and chest feathering resemble an English Cocker Spaniel in this seated view.
+9,1520,timm/oxford-iiit-pet/Ragdoll_60,ragdoll,birman,look_alike_breeds,"Small pale cat has blue eyes, gray points and white paws resembling a Birman."
+10,1071,timm/oxford-iiit-pet/staffordshire_bull_terrier_53,staffordshire_bull_terrier,american_pit_bull_terrier,look_alike_breeds,Brindle puppy-like dog has a broad muzzle and white chest shared with Pit Bull Terrier appearances.
+11,3615,timm/oxford-iiit-pet/Russian_Blue_98,russian_blue,british_shorthair,look_alike_breeds,Solid gray coat and rounded frontal face resemble a British Shorthair while the crouch compresses body proportions.
+12,1030,timm/oxford-iiit-pet/Birman_28,birman,ragdoll,look_alike_breeds,"Fluffy cream body, gray facial points and blue eyes closely overlap with Ragdoll appearance."
+13,3569,timm/oxford-iiit-pet/american_pit_bull_terrier_198,american_pit_bull_terrier,staffordshire_bull_terrier,look_alike_breeds,"Broad pale head, short muzzle and small folded ears resemble a Staffordshire Bull Terrier."
+14,2319,timm/oxford-iiit-pet/Ragdoll_20,ragdoll,birman,look_alike_breeds,"Long pale coat, faint gray points and blue eyes resemble a Birman in this frontal seated portrait."
+15,1475,timm/oxford-iiit-pet/beagle_56,beagle,basset_hound,occlusion_or_crop,"Deep snow hides the lower legs and paws, removing useful Beagle/Basset body-proportion cues."
+16,3059,timm/oxford-iiit-pet/Abyssinian_215,abyssinian,british_shorthair,atypical_appearance,Prominent white underside and paws with striped brown fur differ from the usual uniformly ticked Abyssinian appearance; label correctness is not established.
+17,2653,timm/oxford-iiit-pet/american_pit_bull_terrier_32,american_pit_bull_terrier,boxer,look_alike_breeds,"Brindle coat, dark muzzle and folded ears resemble a Boxer in the close side view."
+18,575,timm/oxford-iiit-pet/american_pit_bull_terrier_63,american_pit_bull_terrier,american_bulldog,look_alike_breeds,"White muscular body, broad muzzle and folded ears resemble an American Bulldog."
+19,2548,timm/oxford-iiit-pet/Ragdoll_224,ragdoll,birman,look_alike_breeds,"Fluffy pale coat, tabby facial points and blue eyes overlap with Birman appearance."
+20,1786,timm/oxford-iiit-pet/Ragdoll_77,ragdoll,birman,look_alike_breeds,"Cream coat, gray mask, blue eyes and conspicuous white mittens resemble a Birman."
+21,2685,timm/oxford-iiit-pet/american_pit_bull_terrier_40,american_pit_bull_terrier,american_bulldog,look_alike_breeds,"Mostly white coat, broad head and brown facial patch overlap with American Bulldog appearance."
+22,3417,timm/oxford-iiit-pet/american_pit_bull_terrier_19,american_pit_bull_terrier,staffordshire_bull_terrier,look_alike_breeds,"Broad gray head, folded ears and muscular white-chested body resemble a Staffordshire Bull Terrier."
+23,2009,timm/oxford-iiit-pet/american_pit_bull_terrier_6,american_pit_bull_terrier,boxer,look_alike_breeds,"Fawn coat, black muzzle and folded ears resemble Boxer coloring and head shape."
+24,2977,timm/oxford-iiit-pet/Ragdoll_91,ragdoll,birman,look_alike_breeds,"Reclining fluffy cat has gray points, blue eyes and pale paws shared with Birman appearance."
+25,3162,timm/oxford-iiit-pet/english_setter_194,english_setter,saint_bernard,occlusion_or_crop,Only the head and upper chest are visible beside the chair; full body proportions and most coat markings are unavailable.
+26,1039,timm/oxford-iiit-pet/Ragdoll_228,ragdoll,birman,look_alike_breeds,Blue-eyed portrait emphasizes the dark facial mask and cream fur shared with Birman appearance.
+27,339,timm/oxford-iiit-pet/american_pit_bull_terrier_56,american_pit_bull_terrier,american_bulldog,look_alike_breeds,"Tan short coat, broad head and white lower legs resemble an American Bulldog in this street scene."
+28,2405,timm/oxford-iiit-pet/Bombay_208,bombay,persian,occlusion_or_crop,"Black cat faces away on the perch, hiding most facial structure needed to distinguish the predicted Persian."
+29,2960,timm/oxford-iiit-pet/Siamese_228,siamese,ragdoll,atypical_appearance,"Pointed blue-eyed cat has conspicuously fluffy neck and body fur, resembling a longer-haired pointed breed."
+30,3402,timm/oxford-iiit-pet/Birman_75,birman,ragdoll,look_alike_breeds,"Dark mask, blue eyes and fluffy cream coat resemble a Ragdoll; the resting pose limits other cues."
+31,1749,timm/oxford-iiit-pet/Ragdoll_219,ragdoll,birman,look_alike_breeds,"Dark facial points, blue eyes and white chest and paws closely resemble Birman appearance."
+32,2085,timm/oxford-iiit-pet/Persian_266,persian,ragdoll,unexplained,Clear studio image shows a long-haired white cat without an obvious visual reason for the Ragdoll prediction.
+33,1345,timm/oxford-iiit-pet/Birman_79,birman,ragdoll,look_alike_breeds,Fluffy pale coat and gray pointed face resemble a Ragdoll in this reclining view.
+34,2927,timm/oxford-iiit-pet/basset_hound_197,basset_hound,beagle,poor_image_quality,Strong fisheye distortion and the small dog within a large scene make head and leg proportions difficult to judge.
+35,2076,timm/oxford-iiit-pet/leonberger_191,leonberger,pomeranian,look_alike_breeds,"Dense fluffy ruff, compact seated silhouette and small-looking ears resemble a Pomeranian."
+36,266,timm/oxford-iiit-pet/Ragdoll_258,ragdoll,birman,look_alike_breeds,Small fluffy pointed cat has blue eyes and pale paws resembling a Birman.
+37,2198,timm/oxford-iiit-pet/Birman_94,birman,siamese,look_alike_breeds,"Dark mask, blue eyes and close-lying body fur resemble a Siamese in this low-angle reclining view."
+38,1293,timm/oxford-iiit-pet/Ragdoll_84,ragdoll,birman,look_alike_breeds,"Cream coat, gray facial points and white forepaws resemble a Birman from the overhead angle."
+39,2932,timm/oxford-iiit-pet/Egyptian_Mau_214,egyptian_mau,bengal,look_alike_breeds,Spotted flanks and striped face resemble Bengal markings despite the distracting costume wings.
+40,1634,timm/oxford-iiit-pet/staffordshire_bull_terrier_93,staffordshire_bull_terrier,american_bulldog,look_alike_breeds,"Broad pale head, short muzzle and muscular white-chested body overlap with American Bulldog appearance."
+41,730,timm/oxford-iiit-pet/american_bulldog_85,american_bulldog,boxer,look_alike_breeds,"Short broad muzzle, facial wrinkles and brown-and-white head resemble a Boxer in this resting close-up."
+42,2919,timm/oxford-iiit-pet/British_Shorthair_66,british_shorthair,russian_blue,look_alike_breeds,Uniform blue-gray short fur and upright ears overlap with Russian Blue appearance despite the round face.
+43,2496,timm/oxford-iiit-pet/Bengal_201,bengal,abyssinian,unexplained,Sharp portrait visibly retains spotted and striped coat markings; no convincing visual explanation for Abyssinian prediction.
+44,2068,timm/oxford-iiit-pet/boxer_59,boxer,american_bulldog,look_alike_breeds,"White head, broad short muzzle and facial wrinkles resemble an American Bulldog."
+45,3123,timm/oxford-iiit-pet/Egyptian_Mau_19,egyptian_mau,bengal,look_alike_breeds,Clearly spotted sides and striped legs provide coat-pattern cues shared with Bengal appearance.
+46,985,timm/oxford-iiit-pet/chihuahua_55,chihuahua,miniature_pinscher,look_alike_breeds,"Black-and-tan coat, slim small body and large erect ears resemble a Miniature Pinscher despite the rounded eyes."
+47,432,timm/oxford-iiit-pet/Bengal_8,bengal,abyssinian,look_alike_breeds,Side-lit brown face and large upright ears resemble Abyssinian cues while flank markings are less prominent from this angle.
+48,308,timm/oxford-iiit-pet/beagle_29,beagle,basset_hound,unexplained,Clear running view shows the tricolor dog and its legs; the Basset Hound prediction has no convincing visible explanation.
+49,2886,timm/oxford-iiit-pet/american_bulldog_62,american_bulldog,american_pit_bull_terrier,occlusion_or_crop,"Bedding covers most of the torso and hindquarters, leaving mainly the head and one foreleg visible."

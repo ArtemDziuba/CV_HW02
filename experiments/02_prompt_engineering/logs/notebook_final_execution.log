@@ -1,0 +1,13 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Cell 1: from pathlib import Path
+Cell 1 finished (8.2s elapsed)
+Cell 3: DESCRIPTIONS = {
+Cell 3 finished (8.2s elapsed)
+Cell 4: def compare_prompts(key, split, kinds, cache_paths, selection=None):
+Cell 4 finished (8.2s elapsed)
+Cell 6: validation_results = []
+Cell 6 finished (15.0s elapsed)
+Cell 8: RUN_FINAL_TEST = True
+Cell 8 finished (21.6s elapsed)
+Cell 10: # Stable summary paths complement UUID-scoped raw results.
+Cell 10 finished (22.9s elapsed)

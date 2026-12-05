@@ -1,0 +1,15 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Cell 1: from pathlib import Path
+Cell 1 finished (8.2s elapsed)
+Cell 3: @torch.inference_mode()
+Cell 3 finished (8.2s elapsed)
+Cell 4: # Runs only Experiment 01 validation when explicitly executed.
+Cell 4 finished (8.4s elapsed)
+Cell 6: RUN_FINAL_TEST = True
+Cell 6 finished (8.4s elapsed)
+Cell 8: selected_model = json.loads((EXP1 / 'results/model_selection.json').read_text())['model_name']
+Cell 8 finished (12.4s elapsed)
+Cell 10: profile_path = EXP1 / 'results/repeated_timing_manifest.json'
+Cell 10 finished (338.0s elapsed)
+Cell 12: attention_path = EXP1 / 'figures/siglip_attention.png'
+Cell 12 finished (340.7s elapsed)

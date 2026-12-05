@@ -1,0 +1,9 @@
+{
+  "source_sha256": "fa5e26c546bb8e56f69f62927fd30c7f9d044e1166bba13518b7b9e35643274a",
+  "checkpoint_and_prompt_definitions_commit": "4da9deb",
+  "selection_rule": "validation macro F1, then accuracy, then fixed prompt order",
+  "training_samples": 0,
+  "distinct_validation_labels_used_for_selection": 736,
+  "description_audit": "All 37 typical morphology cues checked against CFA/AKC/UKC primary guides. Original wording retained before Experiment 02 evaluation.",
+  "test_access": "Only after validation results and selections are saved and verified."
+}

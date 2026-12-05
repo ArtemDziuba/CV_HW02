@@ -1,0 +1,37 @@
+{
+  "model_name": "siglip_b16",
+  "validation_run_id": "20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04",
+  "selection_metric": "macro_f1",
+  "tie_breaker": "accuracy, then predefined model order",
+  "num_validation_labels_for_selection": 736,
+  "dataset_split_id": "01f61c187c353b81a65e97aebe3563cc7f70456ff87852387f4de1961719e600",
+  "checkpoints": {
+    "clip_b32": [
+      "timm/vit_base_patch32_clip_224.openai",
+      "a6f597a30f7b82c51704746581f9a4e41421e878"
+    ],
+    "clip_b16": [
+      "timm/vit_base_patch16_clip_224.openai",
+      "977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d"
+    ],
+    "openclip_b32": [
+      "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+      "1a25a446712ba5ee05982a381eed697ef9b435cf"
+    ],
+    "siglip_b16": [
+      "timm/ViT-B-16-SigLIP",
+      "41f575766f40e752fdd1383e9565b7f02388c1c4"
+    ],
+    "mobileclip_s1": [
+      "apple/MobileCLIP-S1-OpenCLIP",
+      "59d35241939f6942255489b83c9068e48ebf57f8"
+    ]
+  },
+  "validation_run_ids": [
+    "20261204T005006019008Z_258ddbeb5d91449fb943d8c3c7e6085a",
+    "20261204T005013664385Z_3f9e3014405248dfac8ad3039680627f",
+    "20261204T005026257201Z_63982c8041c94304b1db4ca91181d7a8",
+    "20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04",
+    "20261204T005046114567Z_d4afcdd7d56f4819908bcfa437d1983b"
+  ]
+}
