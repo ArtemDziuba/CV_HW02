@@ -1,0 +1,10 @@
+{
+  "model_name": "openclip_b32",
+  "phase": "test",
+  "total_test_time_sec": 28.7113989999998,
+  "text_setup_time_sec": 0.37916880000557285,
+  "image_inference_time_sec": 28.33218510000006,
+  "peak_vram_mb": 664.365234375,
+  "num_inference_samples": 3669,
+  "components_are_subsets_of_total": true
+}

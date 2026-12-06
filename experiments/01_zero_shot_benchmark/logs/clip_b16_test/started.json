@@ -1,0 +1,7 @@
+{
+  "model_name": "clip_b16",
+  "phase": "test",
+  "run_id": "clip_b16_test",
+  "status": "started",
+  "time_utc": "2026-12-04T00:59:44.567927+00:00"
+}

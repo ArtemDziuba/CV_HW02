@@ -1,6 +1,6 @@
 {
   "model_name": "siglip_b16",
-  "validation_run_id": "20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04",
+  "validation_run_id": "siglip_b16_eval",
   "selection_metric": "macro_f1",
   "tie_breaker": "accuracy, then predefined model order",
   "num_validation_labels_for_selection": 736,
@@ -28,10 +28,10 @@
     ]
   },
   "validation_run_ids": [
-    "20261204T005006019008Z_258ddbeb5d91449fb943d8c3c7e6085a",
-    "20261204T005013664385Z_3f9e3014405248dfac8ad3039680627f",
-    "20261204T005026257201Z_63982c8041c94304b1db4ca91181d7a8",
-    "20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04",
-    "20261204T005046114567Z_d4afcdd7d56f4819908bcfa437d1983b"
+    "clip_b32_eval",
+    "clip_b16_eval",
+    "openclip_b32_eval",
+    "siglip_b16_eval",
+    "mobileclip_s1_eval"
   ]
 }

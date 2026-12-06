@@ -1,0 +1,7 @@
+{
+  "model_name": "siglip_b16",
+  "phase": "eval",
+  "run_id": "siglip_b16_class_name_eval",
+  "status": "started",
+  "time_utc": "2026-12-04T01:23:14.795811+00:00"
+}

@@ -28,6 +28,6 @@ data/splits/*
 *.pth
 *.ckpt
 *.safetensors
-experiments/03-experiment/checkpoint/
-
+experiments/03_supervised_architecture_benchmark/checkpoint/
+experiments/04_impact_of_pretraining/checkpoint/
 # Configs, metrics, logs and figures remain trackable.

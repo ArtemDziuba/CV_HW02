@@ -1,0 +1,7 @@
+{
+  "model_name": "mobileclip_s1",
+  "phase": "eval",
+  "run_id": "mobileclip_s1_species_aware_eval",
+  "status": "completed",
+  "time_utc": "2026-12-04T01:23:18.384260+00:00"
+}

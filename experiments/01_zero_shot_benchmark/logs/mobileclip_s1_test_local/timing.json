@@ -1,0 +1,10 @@
+{
+  "model_name": "mobileclip_s1",
+  "phase": "test",
+  "total_test_time_sec": 39.984119299995655,
+  "text_setup_time_sec": 0.3255263999963063,
+  "image_inference_time_sec": 39.65856459999486,
+  "peak_vram_mb": 872.75,
+  "num_inference_samples": 3669,
+  "components_are_subsets_of_total": true
+}

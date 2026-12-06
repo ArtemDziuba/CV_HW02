@@ -1,0 +1,10 @@
+{
+  "model_name": "siglip_b16",
+  "phase": "test",
+  "total_test_time_sec": 45.89653740000358,
+  "text_setup_time_sec": 0.27639609999459935,
+  "image_inference_time_sec": 45.6200469999967,
+  "peak_vram_mb": 1025.3115234375,
+  "num_inference_samples": 3669,
+  "components_are_subsets_of_total": true
+}

@@ -88,15 +88,15 @@ Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 2895.82
 ----- stderr -----
 
 ----- stdout -----
-Reusing explicitly recorded run: 20261204T012306583724Z_354837ce532f49c3a22ef967c19c7646
+Reusing explicitly recorded run: clip_b32_class_name_eval
 ----- stdout -----
-Reusing explicitly recorded run: 20261204T012307010292Z_288972d2f00044ebbb6b255300f9940d
+Reusing explicitly recorded run: clip_b32_generic_eval
 ----- stdout -----
-Reusing explicitly recorded run: 20261204T012307242344Z_290fbe49b1c64446a89075adc69615ea
+Reusing explicitly recorded run: clip_b32_species_aware_eval
 ----- stdout -----
-Reusing explicitly recorded run: 20261204T012307472812Z_bf8b74214250440d8c22b7774970251e
+Reusing explicitly recorded run: clip_b32_description_eval
 ----- stdout -----
-Reusing explicitly recorded run: 20261204T012307702692Z_29ac544a8ae64d0aa62bf1d150d2c398
+Reusing explicitly recorded run: clip_b32_ensemble_eval
 ----- stdout -----
 Completed clip_b32 validation
 ------------------

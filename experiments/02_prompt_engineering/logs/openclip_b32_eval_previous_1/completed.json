@@ -1,0 +1,7 @@
+{
+  "model_name": "openclip_b32",
+  "phase": "eval",
+  "run_id": "openclip_b32_eval_previous_1",
+  "status": "completed",
+  "time_utc": "2026-12-04T01:23:13.320179+00:00"
+}

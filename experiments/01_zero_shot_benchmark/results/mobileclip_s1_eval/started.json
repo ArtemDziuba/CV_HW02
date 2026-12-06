@@ -1,0 +1,7 @@
+{
+  "model_name": "mobileclip_s1",
+  "phase": "eval",
+  "run_id": "mobileclip_s1_eval",
+  "status": "started",
+  "time_utc": "2026-12-04T00:50:46.114805+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "model_name": "openclip_b32",
+  "phase": "test",
+  "run_id": "openclip_b32_species_aware_test",
+  "status": "completed",
+  "time_utc": "2026-12-04T01:23:25.244539+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "model_name": "summary",
+  "phase": "eval",
+  "experiment_id": "02",
+  "purpose": "validation_selection",
+  "run_id": "summary_eval"
+}

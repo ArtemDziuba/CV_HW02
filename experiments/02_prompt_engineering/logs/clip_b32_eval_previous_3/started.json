@@ -1,0 +1,7 @@
+{
+  "model_name": "clip_b32",
+  "phase": "eval",
+  "run_id": "clip_b32_eval_previous_3",
+  "status": "started",
+  "time_utc": "2026-12-04T01:36:54.291497+00:00"
+}

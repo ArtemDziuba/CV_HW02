@@ -250,6 +250,13 @@ Cached feature extraction is counted once, separately from classifier training.
 Each experiment owns its `experiment.ipynb`, `logs/`, `results/`, `figures/` and
 `artifacts/`. Store checkpoints and cached embeddings in that experiment's
 `artifacts/`; these and downloaded data/environments/caches are ignored by Git.
+Experiments 01 and 02 use the same readable model/phase naming: validation outputs
+end in `_eval`, held-out outputs in `_test`. Experiment 02 adds the prompt name,
+for example `results/clip_b32_ensemble_test/`. Cross-model summaries use
+`summary_eval/` and `summary_test/`. Earlier sessions and failures are retained
+with `_previous_1`, `_previous_2`, or `_failed` suffixes. Notebook writers use
+`logged_run(..., directory_name="clip_b32_ensemble_test")` for prompt-specific
+folders while preserving the actual `model_name` in configurations.
 Split definitions, configs, metrics, logs and figures remain trackable. The
 existing ignore rule for `experiments.md` has been preserved.
 

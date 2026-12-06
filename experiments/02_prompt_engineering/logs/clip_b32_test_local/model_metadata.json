@@ -1,0 +1,43 @@
+{
+  "model_name": "clip_b32",
+  "phase": "test",
+  "model_config": {
+    "model_cfg": {
+      "embed_dim": 512,
+      "quick_gelu": true,
+      "vision_cfg": {
+        "image_size": 224,
+        "layers": 12,
+        "width": 768,
+        "patch_size": 32
+      },
+      "text_cfg": {
+        "context_length": 77,
+        "vocab_size": 49408,
+        "width": 512,
+        "heads": 8,
+        "layers": 12
+      }
+    },
+    "preprocess_cfg": {
+      "mean": [
+        0.48145466,
+        0.4578275,
+        0.40821073
+      ],
+      "std": [
+        0.26862954,
+        0.26130258,
+        0.27577711
+      ],
+      "interpolation": "bicubic",
+      "resize_mode": "shortest"
+    }
+  },
+  "preprocessing": {
+    "color_mode": "RGB",
+    "transform": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])\n)"
+  },
+  "total_parameters": 151277313,
+  "trainable_parameters": 0
+}

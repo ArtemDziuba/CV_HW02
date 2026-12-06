@@ -81,6 +81,16 @@ def test_invalid_config_cannot_clear_existing_outputs(tmp_path):
             create_run(tmp_path, {"model_name": "alexnet", "phase": bad})
 
 
+def test_prompt_directory_name_keeps_actual_model_metadata(tmp_path):
+    config = {"model_name": "clip_b32", "phase": "test", "prompt_name": "ensemble"}
+    with logged_run(tmp_path, config, directory_name="clip_b32_ensemble_test") as directory:
+        assert directory.name == "clip_b32_ensemble_test"
+        assert json.loads((directory / "config.json").read_text()) == config
+    for name in ("../outside", "", "..", "C:\\outside"):
+        with pytest.raises(ValueError, match="directory_name"):
+            create_run(tmp_path, config, directory_name=name)
+
+
 def test_test_phase_uses_model_test_directory_and_exports(tmp_path):
     config = {"model_name": "alexnet", "phase": "test"}
     with logged_run(tmp_path, config) as output:

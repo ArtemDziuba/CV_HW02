@@ -1,0 +1,10 @@
+{
+  "model_name": "clip_b32",
+  "phase": "test",
+  "total_test_time_sec": 28.51491420000093,
+  "text_setup_time_sec": 0.2957232000044314,
+  "image_inference_time_sec": 28.219117200002074,
+  "peak_vram_mb": 683.115234375,
+  "num_inference_samples": 3669,
+  "components_are_subsets_of_total": true
+}

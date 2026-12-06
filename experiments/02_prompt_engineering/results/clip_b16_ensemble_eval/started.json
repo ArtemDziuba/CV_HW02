@@ -1,0 +1,7 @@
+{
+  "model_name": "clip_b16",
+  "phase": "eval",
+  "run_id": "clip_b16_ensemble_eval",
+  "status": "started",
+  "time_utc": "2026-12-04T01:23:10.256773+00:00"
+}

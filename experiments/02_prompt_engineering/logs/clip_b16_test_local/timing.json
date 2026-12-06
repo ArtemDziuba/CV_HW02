@@ -1,0 +1,10 @@
+{
+  "model_name": "clip_b16",
+  "phase": "test",
+  "total_test_time_sec": 48.95402280000417,
+  "text_setup_time_sec": 0.30066890000307467,
+  "image_inference_time_sec": 48.653326200001175,
+  "peak_vram_mb": 897.6708984375,
+  "num_inference_samples": 3669,
+  "components_are_subsets_of_total": true
+}

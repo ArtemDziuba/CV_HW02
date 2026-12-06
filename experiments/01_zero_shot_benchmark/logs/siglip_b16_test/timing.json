@@ -1,0 +1,33 @@
+{
+  "model_name": "siglip_b16",
+  "phase": "test",
+  "records": [
+    {
+      "model_name": "siglip_b16",
+      "repeat": 0,
+      "run_id": "siglip_b16_test",
+      "inference_time_sec": 27.28973226100061,
+      "peak_vram_mb": 1015.3115234375,
+      "latency_ms_per_image": 7.437921030526195,
+      "throughput_images_sec": 134.44617062965176
+    },
+    {
+      "model_name": "siglip_b16",
+      "repeat": 1,
+      "run_id": "siglip_b16_test",
+      "inference_time_sec": 27.421778276000623,
+      "peak_vram_mb": 1015.3115234375,
+      "latency_ms_per_image": 7.473910677568989,
+      "throughput_images_sec": 133.79876254090667
+    },
+    {
+      "model_name": "siglip_b16",
+      "repeat": 2,
+      "run_id": "siglip_b16_test",
+      "inference_time_sec": 27.415386194999883,
+      "peak_vram_mb": 1015.3115234375,
+      "latency_ms_per_image": 7.472168491414522,
+      "throughput_images_sec": 133.82995861897308
+    }
+  ]
+}

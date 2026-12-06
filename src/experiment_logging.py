@@ -73,13 +73,16 @@ def save_run_metadata(metadata: Mapping[str, Any], path: str | Path) -> None:
 
 
 def create_run(
-    output_dir: str | Path, config: Mapping[str, Any], *, overwrite: bool = False
+    output_dir: str | Path, config: Mapping[str, Any], *, overwrite: bool = False,
+    directory_name: str | None = None,
 ) -> Path:
     """Create <model_name>_<phase> and save its config and started status.
 
     phase must be train, eval or test. No identifiers or suffixes are generated.
     Existing directories raise unless overwrite=True explicitly replaces their
     contents. Do not run the same model/phase concurrently in one output_dir.
+    directory_name optionally supplies a readable prompt-specific name while
+    preserving the actual model_name in saved metadata.
     """
     model = config.get("model_name")
     phase = config.get("phase")
@@ -92,7 +95,10 @@ def create_run(
     json.dumps(_plain(config), allow_nan=False)
     root = Path(output_dir).resolve()
     root.mkdir(parents=True, exist_ok=True)
-    run = root / f"{model.lower()}_{phase}"
+    name = directory_name if directory_name is not None else f"{model.lower()}_{phase}"
+    if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", name):
+        raise ValueError("directory_name must be a plain name using letters, digits, underscores, dots or hyphens.")
+    run = root / name
     if run.is_symlink() or run.resolve().parent != root:
         raise ValueError("The model/phase directory must be directly inside output_dir.")
     if run.exists() and overwrite:
@@ -110,7 +116,8 @@ def _utc() -> str:
 
 @contextmanager
 def logged_run(
-    output_dir: str | Path, config: Mapping[str, Any], *, overwrite: bool = False
+    output_dir: str | Path, config: Mapping[str, Any], *, overwrite: bool = False,
+    directory_name: str | None = None,
 ) -> Iterator[Path]:
     """Log a named model/phase, recording errors including KeyboardInterrupt.
 
@@ -118,7 +125,7 @@ def logged_run(
     Use one context around the notebook run, or create_run plus explicit metadata
     when execution spans several separately executed cells.
     """
-    run = create_run(output_dir, config, overwrite=overwrite)
+    run = create_run(output_dir, config, overwrite=overwrite, directory_name=directory_name)
     try:
         yield run
     except BaseException as exc:
