@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "pretrained_10_epochs/convnext_tiny": "experiments/03_supervised_architecture_benchmark/logs/convnext_tiny_test/metrics.json",
+    "zero_shot_fixed/clip_b32": "experiments/01_zero_shot_benchmark/logs/clip_b32_test_local/metrics.json",
+    "zero_shot_fixed/clip_b16": "experiments/01_zero_shot_benchmark/logs/clip_b16_test_local/metrics.json",
+    "zero_shot_fixed/openclip_b32": "experiments/01_zero_shot_benchmark/logs/openclip_b32_test_local/metrics.json",
+    "zero_shot_fixed/siglip_b16": "experiments/01_zero_shot_benchmark/logs/siglip_b16_test_local/metrics.json",
+    "zero_shot_fixed/mobileclip_s1": "experiments/01_zero_shot_benchmark/logs/mobileclip_s1_test_local/metrics.json",
+    "zero_shot_selected_prompt/clip_b32": "experiments/02_prompt_engineering/logs/clip_b32_test_local/metrics.json",
+    "zero_shot_selected_prompt/clip_b16": "experiments/02_prompt_engineering/logs/clip_b16_test_local/metrics.json",
+    "zero_shot_selected_prompt/openclip_b32": "experiments/02_prompt_engineering/logs/openclip_b32_test_local/metrics.json",
+    "zero_shot_selected_prompt/siglip_b16": "experiments/02_prompt_engineering/logs/siglip_b16_test_local/metrics.json",
+    "zero_shot_selected_prompt/mobileclip_s1": "experiments/02_prompt_engineering/logs/mobileclip_s1_test_local/metrics.json"
+  },
+  "missing_optional_sources": [],
+  "note": "Baseline histories/checkpoints are reused, never retrained; timings may differ in hardware, versions or collection scope. Test scores do not select checkpoints."
+}

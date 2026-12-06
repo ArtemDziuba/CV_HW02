@@ -1,0 +1,23 @@
+{
+  "validation_macro_f1_gap_recovered_percent": 19.93379530896504,
+  "formula": "100 * (scratch_40 - scratch_10) / (pretrained_10 - scratch_10)",
+  "interpretation": "Null when the scratch 10-epoch result already meets or exceeds the pretrained reference; negative means deterioration; above 100 means the reference is exceeded.",
+  "convergence": {
+    "threshold": 0.9354557864034772,
+    "criterion": "validation_macro_f1 >= threshold",
+    "status": "not_reached",
+    "first_epoch": null,
+    "cumulative_training_time_sec": null,
+    "cumulative_train_validation_time_sec": null,
+    "observed_epochs": 40
+  },
+  "test_macro_f1_gap_recovered_percent": 14.151327986188212,
+  "pretrained_minus_scratch_macro_f1_pp": {
+    "10": 80.8617085033144,
+    "40": 69.41870291777494
+  },
+  "pretrained_minus_scratch_accuracy_pp": {
+    "10": 79.42218588171164,
+    "40": 69.5829926410466
+  }
+}

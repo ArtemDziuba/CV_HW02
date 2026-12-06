@@ -1,0 +1,9 @@
+{
+  "threshold": 0.9345478798011376,
+  "criterion": "validation_macro_f1 >= threshold",
+  "status": "not_reached",
+  "first_epoch": null,
+  "cumulative_training_time_sec": null,
+  "cumulative_train_validation_time_sec": null,
+  "observed_epochs": 10
+}
