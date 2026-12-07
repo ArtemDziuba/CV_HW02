@@ -1,0 +1,17 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Cell 1: from pathlib import Path
+Cell 1 finished (8.3s elapsed)
+Cell 3: CACHE_MANIFEST_PATH = EXP5 / 'results/feature_manifest.json'
+Cell 3 finished (8.7s elapsed)
+Cell 5: REGISTRY_PATH = EXP5 / 'results/run_registry.json'
+Cell 5 finished (9.1s elapsed)
+Cell 7: RUN_FINAL_TEST = True
+Cell 7 finished (9.4s elapsed)
+Cell 9: def load_predictions(record, split='test'):
+Cell 9 finished (20.2s elapsed)
+Cell 11: best = locked['best_group']
+Cell 11 finished (26.2s elapsed)
+Cell 13: taxonomy_path = EXP5 / 'results/error_taxonomy.csv'
+Cell 13 finished (26.4s elapsed)
+Cell 15: explain_positions = np.concatenate([np.flatnonzero(predicted == y)[:3], sampled[:3]])
+Cell 15 finished (30.1s elapsed)

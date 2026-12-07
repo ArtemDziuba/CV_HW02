@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "validation_fits": 252,
+  "test_evaluations": 63,
+  "feature_caches_sha256_verified": 9,
+  "learning_curve_points": 21,
+  "paired_comparisons": 105,
+  "crossover_rows": 15,
+  "nested_subset_definitions": 21,
+  "all_test_logits_reproduced_from_saved_heads": true,
+  "all_test_metrics_recomputed": true,
+  "test_sample_order_verified": true,
+  "validation_choices_recomputed": true,
+  "all_fits_finished_before_any_test_evaluation": true,
+  "latest_fit_completed_utc": "2026-12-05T22:50:45.212137+00:00",
+  "first_test_started_utc": "2026-12-05T22:50:57.373704+00:00",
+  "sampled_errors": 50,
+  "visually_reviewed_errors": 50,
+  "preserved_failed_extraction_runs": 1
+}

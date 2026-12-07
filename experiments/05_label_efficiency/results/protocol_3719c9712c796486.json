@@ -1,0 +1,110 @@
+{
+  "experiment_id": "05",
+  "dataset_revision": "089695c834a7deb60505b7cc506672db1c31a6aa",
+  "dataset_split_id": "01f61c187c353b81a65e97aebe3563cc7f70456ff87852387f4de1961719e600",
+  "encoders": [
+    "resnet34",
+    "efficientnet_b0",
+    "siglip_b16"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "budgets_per_class": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    40,
+    "all"
+  ],
+  "regularization_C": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "solver": {
+    "name": "sklearn multinomial logistic regression lbfgs",
+    "max_iter": 1000,
+    "tol": 1e-06,
+    "cpu_blas_threads": 1,
+    "fit_intercept": true,
+    "feature_normalization": "L2 per image"
+  },
+  "selection": "per model/budget/seed: validation macro F1, accuracy, C order",
+  "best_configuration": "mean validation macro F1 across three seeds, accuracy, fixed order",
+  "error_analysis_seed": 42,
+  "num_validation_labels_for_selection": 736,
+  "zero_shot_selection": {
+    "model_name": "siglip_b16",
+    "validation_run_id": "20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04",
+    "selection_metric": "macro_f1",
+    "tie_breaker": "accuracy, then predefined model order",
+    "num_validation_labels_for_selection": 736,
+    "dataset_split_id": "01f61c187c353b81a65e97aebe3563cc7f70456ff87852387f4de1961719e600",
+    "checkpoints": {
+      "clip_b32": [
+        "timm/vit_base_patch32_clip_224.openai",
+        "a6f597a30f7b82c51704746581f9a4e41421e878"
+      ],
+      "clip_b16": [
+        "timm/vit_base_patch16_clip_224.openai",
+        "977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d"
+      ],
+      "openclip_b32": [
+        "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+        "1a25a446712ba5ee05982a381eed697ef9b435cf"
+      ],
+      "siglip_b16": [
+        "timm/ViT-B-16-SigLIP",
+        "41f575766f40e752fdd1383e9565b7f02388c1c4"
+      ],
+      "mobileclip_s1": [
+        "apple/MobileCLIP-S1-OpenCLIP",
+        "59d35241939f6942255489b83c9068e48ebf57f8"
+      ]
+    },
+    "validation_run_ids": [
+      "20261204T005006019008Z_258ddbeb5d91449fb943d8c3c7e6085a",
+      "20261204T005013664385Z_3f9e3014405248dfac8ad3039680627f",
+      "20261204T005026257201Z_63982c8041c94304b1db4ca91181d7a8",
+      "20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04",
+      "20261204T005046114567Z_d4afcdd7d56f4819908bcfa437d1983b"
+    ]
+  },
+  "cnn_preprocessing": "convert every PIL image to RGB, then weights.transforms()",
+  "cnn_checkpoints": {
+    "resnet34": {
+      "enum": "ResNet34_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/resnet34-b627a593.pth"
+    },
+    "efficientnet_b0": {
+      "enum": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+    }
+  },
+  "vlm_checkpoint": [
+    "timm/ViT-B-16-SigLIP",
+    "41f575766f40e752fdd1383e9565b7f02388c1c4"
+  ],
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "open_clip_torch": "4.2.2",
+    "timm": "1.0.31",
+    "transformers": "4.57.6",
+    "huggingface_hub": "0.36.2",
+    "numpy": "2.5.5",
+    "datasets": "4.8.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "pandas": "3.1.2"
+  },
+  "hypothesis": "Zero-shot wins at very low budgets; at least one full-data probe exceeds it.",
+  "recorded_utc": "2026-12-05T22:48:45.609113+00:00"
+}

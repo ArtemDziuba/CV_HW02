@@ -1,0 +1,16 @@
+model_name,baseline,first_tested_positive_mean_budget,first_tested_positive_ci95_budget
+resnet34,clip_b32,20,all
+resnet34,clip_b16,,
+resnet34,openclip_b32,all,
+resnet34,siglip_b16,,
+resnet34,mobileclip_s1,,
+efficientnet_b0,clip_b32,10,20
+efficientnet_b0,clip_b16,all,
+efficientnet_b0,openclip_b32,40,all
+efficientnet_b0,siglip_b16,,
+efficientnet_b0,mobileclip_s1,,
+siglip_b16,clip_b32,10,20
+siglip_b16,clip_b16,40,all
+siglip_b16,openclip_b32,20,40
+siglip_b16,siglip_b16,,
+siglip_b16,mobileclip_s1,40,all
