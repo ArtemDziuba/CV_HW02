@@ -12,6 +12,8 @@ experiment's notebooks.
 - [Experiment 02: prompt engineering](experiments/02_prompt_engineering/experiment.ipynb)
   compares five prompt strategies on those embeddings and selects prompts using
   validation macro F1 only.
+- [Experiment 03: supervised architecture benchmark](experiments/03_supervised_architecture_benchmark/03-comparison.ipynb).
+- [Experiment 04: impact of pretraining](experiments/04_impact_of_pretraining/04-comparison.ipynb).
 - [Experiment 05: label efficiency](experiments/05_label_efficiency/experiment.ipynb)
   compares frozen ResNet-34, EfficientNet-B0 and SigLIP B/16 linear probes at
   seven training-label budgets with three matched, nested subset seeds.
@@ -52,10 +54,13 @@ seed runs intentionally use identical data and a deterministic solver.
 Model weights and feature caches stay ignored under `artifacts/`; the run configs,
 metrics, predictions, figures and notebook outputs are tracked. A fresh clone
 must regenerate the ignored caches by running Experiment 01 first.
-Experiments 01, 02 and 05 are implemented here. Experiment 05 needs Experiment 01's
+Experiments 01–05 are implemented here. Experiment 05 needs Experiment 01's
 SigLIP validation/test feature caches and baseline predictions; it does not need
 Experiments 03, 04 or 06. Its CNN weights and RGB preprocessing are explicit,
 and classifier regularization is chosen using validation macro F1 before test.
+Its source-lineage fingerprints recognize renamed Experiment 01 runs without
+changing the recorded protocol or measurements. New work uses the current
+shared logging API; historical Experiment 05 run records remain unchanged.
 
 To reproduce in the locked environment, register the kernel as below, then run:
 
