@@ -1,0 +1,7 @@
+{
+  "run_id": "20261205T224800086066Z_86f623d69fef44a388b4387991c77d80",
+  "status": "failed",
+  "time_utc": "2026-12-05T22:48:03.126497+00:00",
+  "error_type": "RuntimeError",
+  "error": "The size of tensor a (4) must match the size of tensor b (3) at non-singleton dimension 0"
+}

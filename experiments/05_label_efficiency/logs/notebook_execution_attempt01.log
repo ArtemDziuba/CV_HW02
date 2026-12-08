@@ -1,0 +1,279 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Cell 1: from pathlib import Path
+Cell 1 finished (8.6s elapsed)
+Cell 3: CACHE_MANIFEST_PATH = EXP5 / 'results/feature_manifest.json'
+Traceback (most recent call last):
+  File "/home/kofful/UCU/CV/CV_HW02/scripts/execute_notebook.py", line 33, in <module>
+    asyncio.run(execute(Path(sys.argv[1]).resolve()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kofful/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/home/kofful/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/kofful/.local/share/uv/python/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/kofful/UCU/CV/CV_HW02/scripts/execute_notebook.py", line 25, in execute
+    await client.async_execute_cell(cell, index)
+  File "/home/kofful/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/kofful/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+CACHE_MANIFEST_PATH = EXP5 / 'results/feature_manifest.json'
+feature_manifest = json.loads(CACHE_MANIFEST_PATH.read_text()) if CACHE_MANIFEST_PATH.exists() else {}
+
+def checkpoint_id(key):
+    if key == 'siglip_b16': return '@'.join(MODELS[key])
+    return str(CNN_WEIGHTS[key]) + '@' + CNN_WEIGHTS[key].url
+
+def load_encoder(key):
+    if key == 'siglip_b16':
+        full, transform, _, cfg = load_model(key)
+        encoder = full.visual
+        del full
+        extra = {'model_config': cfg}
+    else:
+        weights = CNN_WEIGHTS[key]
+        constructor = resnet34 if key == 'resnet34' else efficientnet_b0
+        encoder = constructor(weights=None)
+        encoder.load_state_dict(weights.get_state_dict(progress=False, check_hash=True))
+        weight_path = Path(torch.hub.get_dir()) / 'checkpoints' / Path(weights.url).name
+        extra = {'weight_sha256': sha(weight_path), 'weight_url': weights.url}
+        if key == 'resnet34': encoder.fc = torch.nn.Identity()
+        else: encoder.classifier = torch.nn.Identity()
+        transform = weights.transforms()
+    encoder = encoder.to(DEVICE).eval().requires_grad_(False)
+    return encoder, transform, extra
+
+def ordered_truth(split):
+    definition = splits[split]
+    source = official[definition['source_split']]
+    return np.asarray(source['label'][:])[definition['indices']]
+
+def read_features(key, split):
+    entry = feature_manifest[f'{key}/{split}']
+    path, metadata_path = ROOT / entry['path'], ROOT / entry['metadata']
+    meta = json.loads(metadata_path.read_text())
+    assert meta['dataset_split_id'] == SPLIT_ID and meta['dataset_revision'] == DATASET_REVISION
+    assert meta['checkpoint_id'] == checkpoint_id(key) and meta['split'] == split
+    assert meta['class_names'] == class_names and meta['cache_sha256'] == sha(path)
+    with np.load(path, allow_pickle=False) as cache:
+        features, labels, ids = (cache[k].copy() for k in ['features', 'labels', 'ids'])
+    assert ids.tolist() == splits[split]['sample_ids']
+    assert np.array_equal(labels, ordered_truth(split))
+    assert np.isfinite(features).all() and features.ndim == 2
+    assert np.allclose(np.linalg.norm(features, axis=1), 1, atol=1e-5)
+    return features, labels, ids, meta
+
+@torch.inference_mode()
+def encode_loader(encoder, loader):
+    features, labels, ids = [], [], []
+    for i, batch in enumerate(loader):
+        if i % 40 == 0: print(f'  extraction batch {i+1}/{len(loader)}', flush=True)
+        features.append(F.normalize(encoder(batch['image'].to(DEVICE)).float(), dim=-1).cpu().numpy())
+        labels.extend(batch['label'].tolist()); ids.extend(batch['sample_id'])
+    return np.concatenate(features), np.asarray(labels), np.asarray(ids)
+
+def prepare_features(key, split):
+    record_key = f'{key}/{split}'
+    if record_key in feature_manifest:
+        path = ROOT / feature_manifest[record_key]['path']
+        if path.exists():
+            read_features(key, split)
+            print('Verified cached features:', record_key, flush=True)
+            return
+    if key == 'siglip_b16' and split != 'train':
+        source = SOURCE[f'{split}/{key}']
+        path = ROOT / source['cache']
+        if not path.exists():
+            raise FileNotFoundError('Regenerate Experiment 01 caches before running Experiment 05.')
+        metrics = ROOT / source['metrics']
+        assert (metrics.parent / 'completed.json').exists()
+        feature_manifest[record_key] = {'path': relative(path),
+            'metadata': relative(path.parent / 'metadata.json'), 'source': 'Experiment 01'}
+        read_features(key, split)
+        write_pointer(CACHE_MANIFEST_PATH, feature_manifest)
+        print('Verified and reused Experiment 01 features:', record_key, flush=True)
+        return
+    config = {'experiment_id': '05', 'phase': 'feature_extraction',
+        'model_name': key, 'checkpoint_id': checkpoint_id(key), 'split': split,
+        'dataset_revision': DATASET_REVISION, 'dataset_split_id': SPLIT_ID,
+        'class_names': class_names, 'initialization': 'pretrained',
+        'trainable_parameters': 0, 'protocol_id': PROTOCOL_ID,
+        'versions': VERSIONS, 'hardware': HARDWARE,
+        'batch_size': BATCH_SIZE, 'precision': 'fp32', 'workers': 0, 'warmup_batches': 1}
+    print('Extracting', record_key, flush=True)
+    with logged_run(EXP5 / 'logs', config) as run:
+        encoder, transform, extra = load_encoder(key)
+        dataset = PetDataset(official, split, transform=transform)
+        loader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
+        with torch.inference_mode():
+            warm = next(iter(loader))['image'].to(DEVICE)
+            encoder(warm)
+            del warm
+        with measure_operation(DEVICE) as timing:
+            features, labels, ids = encode_loader(encoder, loader)
+        cache_dir = EXP5 / 'artifacts/features' / key / run.name
+        cache_dir.mkdir(parents=True, exist_ok=False)
+        path = cache_dir / f'{split}.npz'
+        np.savez_compressed(path, features=features, labels=labels, ids=ids)
+        metadata = {**config, **extra, 'preprocessing': repr(transform),
+            'run_id': run.name, 'image_encoder_parameters': sum(p.numel() for p in encoder.parameters()),
+            'feature_dimension': features.shape[1], 'cache_sha256': sha(path),
+            'feature_extraction_time_sec': timing['duration_sec'],
+            'feature_extraction_peak_vram_mb': timing['peak_vram_mb']}
+        save_run_metadata(metadata, cache_dir / 'metadata.json')
+        save_run_metadata(metadata, run / 'extraction.json')
+        del encoder
+        gc.collect()
+        if DEVICE.type == 'cuda': torch.cuda.empty_cache()
+    feature_manifest[record_key] = {'path': relative(path),
+        'metadata': relative(cache_dir / 'metadata.json'), 'source': 'Experiment 05',
+        'extraction_record': relative(run / 'extraction.json')}
+    write_pointer(CACHE_MANIFEST_PATH, feature_manifest)
+    read_features(key, split)
+
+# Deliberately do not open or extract test features until all validation choices lock.
+for key in ENCODERS:
+    for split in ['train', 'validation']: prepare_features(key, split)
+
+train_dataset = PetDataset(official, 'train')
+position_by_original = {original: i for i, original in enumerate(train_dataset.indices)}
+SUBSETS = {}
+subset_records = []
+for seed in SEEDS:
+    previous = set()
+    for budget in BUDGETS:
+        subset = create_few_shot_subset(train_dataset, None if budget == 'all' else budget, seed)
+        positions = sorted(position_by_original[i] for i in subset.indices)
+        assert previous.issubset(positions)
+        previous = set(positions)
+        labels = ordered_truth('train')[positions]
+        if budget != 'all': assert np.all(np.bincount(labels, minlength=37) == budget)
+        ids = [splits['train']['sample_ids'][i] for i in positions]
+        SUBSETS[(seed, str(budget))] = positions
+        subset_records.append({'seed': seed, 'budget': str(budget), 'positions': positions,
+            'sample_ids': ids, 'num_train_samples': len(ids),
+            'subset_sha256': hashlib.sha256(json.dumps(ids).encode()).hexdigest()})
+subset_path = EXP5 / 'results' / f'subsets_{PROTOCOL_ID}.json'
+if not subset_path.exists(): save_run_metadata({'subsets': subset_records}, subset_path)
+assert json.loads(subset_path.read_text())['subsets'] == subset_records
+print('Verified nested training-only subsets, matched across all encoders.')
+
+------------------
+
+----- stdout -----
+Extracting resnet34/train
+----- stdout -----
+Downloading: "https://download.pytorch.org/models/resnet34-b627a593.pth" to /home/kofful/.cache/torch/hub/checkpoints/resnet34-b627a593.pth
+----- stdout -----
+  extraction batch 1/92
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mRuntimeError[39m                              Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 117[39m
+[32m    113[39m     read_features(key, split)
+[32m    114[39m
+[32m    115[39m [38;5;66;03m# Deliberately do not open or extract test features until all validation choices lock.[39;00m
+[32m    116[39m [38;5;28;01mfor[39;00m key [38;5;28;01min[39;00m ENCODERS:
+[32m--> [39m[32m117[39m     [38;5;28;01mfor[39;00m split [38;5;28;01min[39;00m [[33m'train'[39m, [33m'validation'[39m]: prepare_features(key, split)
+[32m    118[39m
+[32m    119[39m train_dataset = PetDataset(official, [33m'train'[39m)
+[32m    120[39m position_by_original = {original: i [38;5;28;01mfor[39;00m i, original [38;5;28;01min[39;00m enumerate(train_dataset.indices)}
+
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 94[39m, in [36mprepare_features[39m[34m(key, split)[39m
+[32m     90[39m             warm = next(iter(loader))[[33m'image'[39m].to(DEVICE)
+[32m     91[39m             encoder(warm)
+[32m     92[39m             [38;5;28;01mdel[39;00m warm
+[32m     93[39m         [38;5;28;01mwith[39;00m measure_operation(DEVICE) [38;5;28;01mas[39;00m timing:
+[32m---> [39m[32m94[39m             features, labels, ids = encode_loader(encoder, loader)
+[32m     95[39m         cache_dir = EXP5 / [33m'artifacts/features'[39m / key / run.name
+[32m     96[39m         cache_dir.mkdir(parents=[38;5;28;01mTrue[39;00m, exist_ok=[38;5;28;01mFalse[39;00m)
+[32m     97[39m         path = cache_dir / f'{split}.npz'
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py:158[39m, in [36minference_mode[39m[34m(*args, **kwargs)[39m
+[32m    154[39m [38;5;129m@functools[39m.wraps(func)
+[32m    155[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mdecorate_context[39m(*args, **kwargs):
+[32m    156[39m     [38;5;66;03m# pyrefly: ignore [bad-context-manager][39;00m
+[32m    157[39m     [38;5;28;01mwith[39;00m ctx_factory():
+[32m--> [39m[32m158[39m         [38;5;28;01mreturn[39;00m [30;43mfunc[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 50[39m, in [36mencode_loader[39m[34m(encoder, loader)[39m
+[32m     47[39m @torch.inference_mode()
+[32m     48[39m [38;5;28;01mdef[39;00m encode_loader(encoder, loader):
+[32m     49[39m     features, labels, ids = [], [], []
+[32m---> [39m[32m50[39m     [38;5;28;01mfor[39;00m i, batch [38;5;28;01min[39;00m enumerate(loader):
+[32m     51[39m         [38;5;28;01mif[39;00m i % [32m40[39m == [32m0[39m: print(f'  extraction batch {i+[32m1[39m}/{len(loader)}', flush=[38;5;28;01mTrue[39;00m)
+[32m     52[39m         features.append(F.normalize(encoder(batch[[33m'image'[39m].to(DEVICE)).float(), dim=-[32m1[39m).cpu().numpy())
+[32m     53[39m         labels.extend(batch[[33m'label'[39m].tolist()); ids.extend(batch[[33m'sample_id'[39m])
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:725[39m, in [36m_BaseDataLoaderIter.__next__[39m[34m(self)[39m
+[32m    722[39m [38;5;28;01mif[39;00m [38;5;28mself[39m._sampler_iter [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m:
+[32m    723[39m     [38;5;66;03m# TODO(https://github.com/pytorch/pytorch/issues/76750)[39;00m
+[32m    724[39m     [38;5;28mself[39m._reset()  [38;5;66;03m# type: ignore[call-arg][39;00m
+[32m--> [39m[32m725[39m data = [30;43mself[39;49m[30;43m.[39;49m[30;43m_next_data[39;49m[30;43m([39;49m[30;43m)[39;49m
+[32m    726[39m [38;5;28mself[39m._num_yielded += [32m1[39m
+[32m    727[39m [38;5;28;01mif[39;00m (
+[32m    728[39m     [38;5;28mself[39m._dataset_kind == _DatasetKind.Iterable
+[32m    729[39m     [38;5;129;01mand[39;00m [38;5;28mself[39m._IterableDataset_len_called [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m
+[32m    730[39m     [38;5;129;01mand[39;00m [38;5;28mself[39m._num_yielded > [38;5;28mself[39m._IterableDataset_len_called
+[32m    731[39m ):
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:785[39m, in [36m_SingleProcessDataLoaderIter._next_data[39m[34m(self)[39m
+[32m    783[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_next_data[39m([38;5;28mself[39m):
+[32m    784[39m     index = [38;5;28mself[39m._next_index()  [38;5;66;03m# may raise StopIteration[39;00m
+[32m--> [39m[32m785[39m     data = [30;43mself[39;49m[30;43m.[39;49m[30;43m_dataset_fetcher[39;49m[30;43m.[39;49m[30;43mfetch[39;49m[30;43m([39;49m[30;43mindex[39;49m[30;43m)[39;49m  [38;5;66;03m# may raise StopIteration[39;00m
+[32m    786[39m     [38;5;28;01mif[39;00m [38;5;28mself[39m._pin_memory:
+[32m    787[39m         data = _utils.pin_memory.pin_memory(data, [38;5;28mself[39m._pin_memory_device)
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py:54[39m, in [36m_MapDatasetFetcher.fetch[39m[34m(self, possibly_batched_index)[39m
+[32m     52[39m         data = [38;5;28mself[39m.dataset.__getitems__(possibly_batched_index)
+[32m     53[39m     [38;5;28;01melse[39;00m:
+[32m---> [39m[32m54[39m         data = [[30;43mself[39;49m[30;43m.[39;49m[30;43mdataset[39;49m[30;43m[[39;49m[30;43midx[39;49m[30;43m][39;49m [38;5;28;01mfor[39;00m idx [38;5;129;01min[39;00m possibly_batched_index]
+[32m     55[39m [38;5;28;01melse[39;00m:
+[32m     56[39m     data = [38;5;28mself[39m.dataset[possibly_batched_index]
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/src/dataset.py:258[39m, in [36mPetDataset.__getitem__[39m[34m(self, index)[39m
+[32m    256[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m__getitem__[39m([38;5;28mself[39m, index: [38;5;28mint[39m) -> [38;5;28mdict[39m[[38;5;28mstr[39m, Any]:
+[32m    257[39m     row = [38;5;28mself[39m.source[[38;5;28mself[39m.indices[index]]
+[32m--> [39m[32m258[39m     image = [30;43mself[39;49m[30;43m.[39;49m[30;43mtransform[39;49m[30;43m([39;49m[30;43mrow[39;49m[30;43m[[39;49m[30;43m"[39;49m[30;43mimage[39;49m[30;43m"[39;49m[30;43m][39;49m[30;43m)[39;49m [38;5;28;01mif[39;00m [38;5;28mself[39m.transform [38;5;28;01melse[39;00m row[[33m"[39m[33mimage[39m[33m"[39m]
+[32m    259[39m     [38;5;28;01mreturn[39;00m {[33m"[39m[33mimage[39m[33m"[39m: image, [33m"[39m[33mlabel[39m[33m"[39m: row[[33m"[39m[33mlabel[39m[33m"[39m],
+[32m    260[39m             [33m"[39m[33msample_id[39m[33m"[39m: [33mf[39m[33m"[39m[38;5;132;01m{[39;00mDATASET_ID[38;5;132;01m}[39;00m[33m/[39m[38;5;132;01m{[39;00mrow[[33m'[39m[33mimage_id[39m[33m'[39m][38;5;132;01m}[39;00m[33m"[39m}
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1787[39m, in [36mModule._wrapped_call_impl[39m[34m(self, *args, **kwargs)[39m
+[32m   1785[39m     [38;5;28;01mreturn[39;00m [38;5;28mself[39m._compiled_call_impl(*args, **kwargs)  [38;5;66;03m# type: ignore[misc][39;00m
+[32m   1786[39m [38;5;28;01melse[39;00m:
+[32m-> [39m[32m1787[39m     [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_call_impl[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1798[39m, in [36mModule._call_impl[39m[34m(self, *args, **kwargs)[39m
+[32m   1793[39m [38;5;66;03m# If we don't have any hooks, we want to skip the rest of the logic in[39;00m
+[32m   1794[39m [38;5;66;03m# this function, and just call forward.[39;00m
+[32m   1795[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m ([38;5;28mself[39m._backward_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._backward_pre_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._forward_hooks [38;5;129;01mor[39;00m [38;5;28mself[39m._forward_pre_hooks
+[32m   1796[39m         [38;5;129;01mor[39;00m _global_backward_pre_hooks [38;5;129;01mor[39;00m _global_backward_hooks
+[32m   1797[39m         [38;5;129;01mor[39;00m _global_forward_hooks [38;5;129;01mor[39;00m _global_forward_pre_hooks):
+[32m-> [39m[32m1798[39m     [38;5;28;01mreturn[39;00m [30;43mforward_call[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m   1800[39m result = [38;5;28;01mNone[39;00m
+[32m   1801[39m called_always_called_hooks = [38;5;28mset[39m()
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torchvision/transforms/_presets.py:64[39m, in [36mImageClassification.forward[39m[34m(self, img)[39m
+[32m     62[39m     img = F.pil_to_tensor(img)
+[32m     63[39m img = F.convert_image_dtype(img, torch.float)
+[32m---> [39m[32m64[39m img = [30;43mF[39;49m[30;43m.[39;49m[30;43mnormalize[39;49m[30;43m([39;49m[30;43mimg[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mmean[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mmean[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mstd[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mstd[39;49m[30;43m)[39;49m
+[32m     65[39m [38;5;28;01mreturn[39;00m img
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torchvision/transforms/functional.py:350[39m, in [36mnormalize[39m[34m(tensor, mean, std, inplace)[39m
+[32m    347[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m [38;5;28misinstance[39m(tensor, torch.Tensor):
+[32m    348[39m     [38;5;28;01mraise[39;00m [38;5;167;01mTypeError[39;00m([33mf[39m[33m"[39m[33mimg should be Tensor Image. Got [39m[38;5;132;01m{[39;00m[38;5;28mtype[39m(tensor)[38;5;132;01m}[39;00m[33m"[39m)
+[32m--> [39m[32m350[39m [38;5;28;01mreturn[39;00m [30;43mF_t[39;49m[30;43m.[39;49m[30;43mnormalize[39;49m[30;43m([39;49m[30;43mtensor[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mmean[39;49m[30;43m=[39;49m[30;43mmean[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mstd[39;49m[30;43m=[39;49m[30;43mstd[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minplace[39;49m[30;43m=[39;49m[30;43minplace[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~/UCU/CV/CV_HW02/.venv/lib/python3.13/site-packages/torchvision/transforms/_functional_tensor.py:928[39m, in [36mnormalize[39m[34m(tensor, mean, std, inplace)[39m
+[32m    926[39m [38;5;28;01mif[39;00m std.ndim == [32m1[39m:
+[32m    927[39m     std = std.view(-[32m1[39m, [32m1[39m, [32m1[39m)
+[32m--> [39m[32m928[39m [38;5;28;01mreturn[39;00m [30;43mtensor[39;49m[30;43m.[39;49m[30;43msub_[39;49m[30;43m([39;49m[30;43mmean[39;49m[30;43m)[39;49m.div_(std)
+
+[31mRuntimeError[39m: The size of tensor a (4) must match the size of tensor b (3) at non-singleton dimension 0

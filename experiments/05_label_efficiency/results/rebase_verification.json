@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "master_base_commit": "ff703ed",
+  "original_protocol_id": "3719c9712c796486",
+  "cached_notebook_execution": "all eight code cells completed without errors",
+  "completed_evaluation_registry_entries": 315,
+  "original_evaluation_records_unchanged": true,
+  "source_baseline_record_and_prediction_fingerprints_verified": 10,
+  "current_logging_api_and_prediction_export_smoke_check": "passed",
+  "repeated_configuration_attempts_preserve_previous_records": true,
+  "repository_tests": {
+    "passed": 60,
+    "skipped": 1
+  },
+  "feature_cache_sha256_verified": 9,
+  "test_logits_reproduced_from_saved_heads": 63,
+  "test_metrics_recomputed": 63,
+  "validation_fits_completed_before_test": true
+}

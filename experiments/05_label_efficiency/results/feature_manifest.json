@@ -1,0 +1,54 @@
+{
+  "resnet34/train": {
+    "path": "experiments/05_label_efficiency/artifacts/features/resnet34/20261205T224845629866Z_c55c228585e8442281c7833fa52448a4/train.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/resnet34/20261205T224845629866Z_c55c228585e8442281c7833fa52448a4/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T224845629866Z_c55c228585e8442281c7833fa52448a4/extraction.json"
+  },
+  "resnet34/validation": {
+    "path": "experiments/05_label_efficiency/artifacts/features/resnet34/20261205T224855206770Z_37505cd9c8bc4a0d92afb0ec5d3c2ba0/validation.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/resnet34/20261205T224855206770Z_37505cd9c8bc4a0d92afb0ec5d3c2ba0/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T224855206770Z_37505cd9c8bc4a0d92afb0ec5d3c2ba0/extraction.json"
+  },
+  "efficientnet_b0/train": {
+    "path": "experiments/05_label_efficiency/artifacts/features/efficientnet_b0/20261205T224857954170Z_afc5e67f45df4b40802c2e1f1826a61a/train.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/efficientnet_b0/20261205T224857954170Z_afc5e67f45df4b40802c2e1f1826a61a/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T224857954170Z_afc5e67f45df4b40802c2e1f1826a61a/extraction.json"
+  },
+  "efficientnet_b0/validation": {
+    "path": "experiments/05_label_efficiency/artifacts/features/efficientnet_b0/20261205T224909255407Z_793d1affc37347f0806d8edfffad1c1a/validation.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/efficientnet_b0/20261205T224909255407Z_793d1affc37347f0806d8edfffad1c1a/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T224909255407Z_793d1affc37347f0806d8edfffad1c1a/extraction.json"
+  },
+  "siglip_b16/train": {
+    "path": "experiments/05_label_efficiency/artifacts/features/siglip_b16/20261205T224912341325Z_9985928fbd6a4162ac5117d82aaf1140/train.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/siglip_b16/20261205T224912341325Z_9985928fbd6a4162ac5117d82aaf1140/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T224912341325Z_9985928fbd6a4162ac5117d82aaf1140/extraction.json"
+  },
+  "siglip_b16/validation": {
+    "path": "experiments/01_zero_shot_benchmark/artifacts/siglip_b16/20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04/validation.npz",
+    "metadata": "experiments/01_zero_shot_benchmark/artifacts/siglip_b16/20261204T005033134792Z_d88a3f5bd6d2468baa86e61a299eab04/metadata.json",
+    "source": "Experiment 01"
+  },
+  "resnet34/test": {
+    "path": "experiments/05_label_efficiency/artifacts/features/resnet34/20261205T225045243966Z_98e017183c424b94b10c479719ad6dd6/test.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/resnet34/20261205T225045243966Z_98e017183c424b94b10c479719ad6dd6/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T225045243966Z_98e017183c424b94b10c479719ad6dd6/extraction.json"
+  },
+  "efficientnet_b0/test": {
+    "path": "experiments/05_label_efficiency/artifacts/features/efficientnet_b0/20261205T225059660046Z_b7f5899a960a4f0295990b76d5eecf67/test.npz",
+    "metadata": "experiments/05_label_efficiency/artifacts/features/efficientnet_b0/20261205T225059660046Z_b7f5899a960a4f0295990b76d5eecf67/metadata.json",
+    "source": "Experiment 05",
+    "extraction_record": "experiments/05_label_efficiency/logs/20261205T225059660046Z_b7f5899a960a4f0295990b76d5eecf67/extraction.json"
+  },
+  "siglip_b16/test": {
+    "path": "experiments/01_zero_shot_benchmark/artifacts/siglip_b16/20261204T005254088059Z_8d3342be9dea4e3093ae58f22232c9d5/test.npz",
+    "metadata": "experiments/01_zero_shot_benchmark/artifacts/siglip_b16/20261204T005254088059Z_8d3342be9dea4e3093ae58f22232c9d5/metadata.json",
+    "source": "Experiment 01"
+  }
+}

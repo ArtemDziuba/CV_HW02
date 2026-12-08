@@ -12,6 +12,11 @@ experiment's notebooks.
 - [Experiment 02: prompt engineering](experiments/02_prompt_engineering/experiment.ipynb)
   compares five prompt strategies on those embeddings and selects prompts using
   validation macro F1 only.
+- [Experiment 03: supervised architecture benchmark](experiments/03_supervised_architecture_benchmark/03-comparison.ipynb).
+- [Experiment 04: impact of pretraining](experiments/04_impact_of_pretraining/04-comparison.ipynb).
+- [Experiment 05: label efficiency](experiments/05_label_efficiency/experiment.ipynb)
+  compares frozen ResNet-34, EfficientNet-B0 and SigLIP B/16 linear probes at
+  seven training-label budgets with three matched, nested subset seeds.
 
 Experiment 01 has been executed on an NVIDIA GeForce RTX 5070 Laptop GPU.
 The validation-selected SigLIP B/16 achieved **94.44% test accuracy** and
@@ -32,16 +37,37 @@ points), with most intervals including zero. All species-aware cached prediction
 and logits exactly match Experiment 01. Selection uses 736 distinct validation
 labels; no target training examples are used to fit weights.
 
+Experiment 05 is executed: **252 validation fits** and **63 held-out evaluations**
+across ResNet-34, EfficientNet-B0 and SigLIP B/16. At all 2,944 training labels,
+test accuracies are **91.61%, 92.70% and 94.11%**, respectively. None of the
+tested label budgets exceeds the validation-selected zero-shot SigLIP baseline
+(94.44%) in mean accuracy. The full-data SigLIP difference is −0.33 percentage
+points, with a paired 95% bootstrap interval of [−1.06, +0.38]. Its zero-shot
+advantage is therefore an observed difference with uncertainty, not a demonstrated
+superiority over the full-data probe. EfficientNet-B0 leads the one-shot probes.
+See the [learning curves](experiments/05_label_efficiency/results/learning_curve_summary.csv),
+[baseline-specific crossovers](experiments/05_label_efficiency/results/crossovers.csv)
+and the executed notebook's conclusion and 50-error LLM-assisted visual review.
+All probe selections also use the shared 736 validation labels. The three full-data
+seed runs intentionally use identical data and a deterministic solver.
+
 Model weights and feature caches stay ignored under `artifacts/`; the run configs,
 metrics, predictions, figures and notebook outputs are tracked. A fresh clone
 must regenerate the ignored caches by running Experiment 01 first.
-Only Experiments 01 and 02 are implemented here.
+Experiments 01–05 are implemented here. Experiment 05 needs Experiment 01's
+SigLIP validation/test feature caches and baseline predictions; it does not need
+Experiments 03, 04 or 06. Its CNN weights and RGB preprocessing are explicit,
+and classifier regularization is chosen using validation macro F1 before test.
+Its source-lineage fingerprints recognize renamed Experiment 01 runs without
+changing the recorded protocol or measurements. New work uses the current
+shared logging API; historical Experiment 05 run records remain unchanged.
 
 To reproduce in the locked environment, register the kernel as below, then run:
 
 ```bash
 uv run --extra notebook python scripts/execute_notebook.py experiments/01_zero_shot_benchmark/experiment.ipynb
 uv run --extra notebook python scripts/execute_notebook.py experiments/02_prompt_engineering/experiment.ipynb
+uv run --extra notebook python scripts/execute_notebook.py experiments/05_label_efficiency/experiment.ipynb
 ```
 
 The runner saves outputs after each cell and preserves failure outputs. Execution
