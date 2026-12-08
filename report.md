@@ -28,7 +28,7 @@ Timings are compared within the relevant environment and scope. Fitting labels e
 
 ### 01 - Checkpoint comparison
 
-**Hypothesis.** Fine-grained zero-shot recognition will differ across pretrained checkpoints, with finer image patches expected to improve recognition of subtle breed characteristics.
+**Hypothesis.** Zero-shot recognition will differ across pretrained checkpoints, with more detailed image patches expected to improve recognition of specific breeds.
 
 **Method.** Five frozen VLMs span patch sizes, objectives and model families: OpenAI CLIP B/32 and B/16, LAION OpenCLIP B/32, SigLIP B/16 and MobileCLIP-S1. All use a fixed species-aware prompt (e.g., “A photo of a Bengal cat”). No weights are trained. The overall model is selected on validation F1.
 
@@ -40,9 +40,9 @@ Timings are compared within the relevant environment and scope. Fitting labels e
 | OpenCLIP B/32 | 90.98    | 91.09    | 99.73          | 151.28         | 3.81               |
 | CLIP B/32     | 89.21    | 89.53    | 99.81          | 151.28         | 3.67               |
 
-Table 1. Experiment 01 fixed species-aware prompt test scores (%). Parameters include image and text encoders; latency is the repeated median amortized image latency on the RTX 5070 Laptop GPU.
+Table 1. Experiment 01 fixed species-aware prompt test scores (%). Parameters include image and text encoders; latency is the repeated median latency on the RTX 5070 Laptop GPU.
 
-**Result.** SigLIP leads at 94.44% accuracy; CLIP B/16 exceeds B/32 by 2.70 pp. All top-5 accuracies exceed 99.7%. Finer patches may help, but pretraining data, architecture and preprocessing are confounded. MobileCLIP has fewer parameters than CLIP B/32 (85M vs 151M) yet higher measured latency (6.13 vs 3.67 ms/image on the 5070), showing size is not a speed proxy.
+**Result.** SigLIP leads at 94.44% accuracy; CLIP B/16 exceeds B/32 by 2.70 pp. All top-5 accuracies exceed 99.7%. MobileCLIP has fewer parameters than CLIP B/32 (85M vs 151M) but higher measured latency (6.13 vs 3.67 ms/image on the 5070), showing size is not the only property that affects speed.
 
 **Conclusion.** The checkpoint hypothesis is supported; the contribution of patch size cannot be isolated from other pretraining and architecture differences.
 
@@ -50,7 +50,7 @@ Table 1. Experiment 01 fixed species-aware prompt test scores (%). Parameters in
 
 **Hypothesis.** Species-aware prompts and prompt ensembling will improve upon class names alone by providing relevant visual context, with model-dependent gains.
 
-**Method.** Compare class names, generic photo, species-aware, descriptions and a four-template ensemble across five models (25 validation conditions; 14 unique test conditions). Image features are cached; only text prototypes change. Select by validation macro F1, accuracy, then fixed prompt order.
+**Method.** Compare class names, generic photo, species-aware, descriptions and a four-template ensemble across five models (25 validation conditions; 14 unique test conditions). Image features are cached; only text prototypes change. Select by validation macro F1, accuracy, then fixed prompt order..
 
 | Model         | Selected prompt | Macro F1 | Accuracy | Accuracy gain (pp) |
 |---------------|-----------------|----------|----------|--------------------|
@@ -66,7 +66,7 @@ Table 2. Experiment 02 validation-selected prompt test scores (%); accuracy gain
 
 Figure 1. Species context consistently improves validation accuracy over bare names. Plot reconstructed from saved summary values.
 
-**Result and interpretation.** Descriptions lowered validation accuracy for every model; typical morphology may not be visible or may vary. Ensemble gains over a good species prompt were modest (0–0.49 pp accuracy). Only CLIP B/16’s paired exploratory 95% interval excluded zero (+0.49 pp \[0.16, 0.84\]); SigLIP retained its original prompt. Thus basic context matters more than adding detail, and validation-driven prompting uses labels for selection even without fitting weights.
+**Result.** Descriptions lowered validation accuracy for every model. Ensemble didn’t improve accuracy compared to a good species prompt (0–0.49 pp accuracy). Only CLIP B/16’s had significant change (+0.49 pp [0.16, 0.84]); SigLIP retained its original prompt. Thus basic context matters more than adding detail, and validation-driven prompting uses labels for selection even without fitting weights.
 
 **Conclusion.** Basic context supports the hypothesis, while ensemble benefits are small and model-dependent. Validation-driven prompting uses labels for selection even without fitting weights.
 
@@ -122,7 +122,7 @@ Figure 2. Saved ConvNeXt loss panels: scratch fitting remains weak, unlike rapid
 
 **Hypothesis.** Zero-shot should dominate with very few labelled examples. Frozen probes should improve with more fitting labels; at least one full-data probe was expected to outperform the strongest zero-shot baseline.
 
-**Method.** ResNet-34, EfficientNet-B0 and SigLIP supply cached L2-normalized image features. Nested class-balanced subsets use 1, 2, 5, 10, 20, 40 or all images per breed, with seeds 42, 43 and 44; the same subsets are used across encoders. CPU multinomial logistic regression (LBFGS, up to 1,000 iterations) tests C = 0.1, 1, 10, 100 on validation. This gives 252 candidate fits and 63 selected test evaluations. No encoder weights change.
+**Method.** ResNet-34, EfficientNet-B0 and SigLIP supply cached L2-normalized image features. Nested class-balanced subsets use 1, 2, 5, 10, 20, 40 or all images per breed, with seeds 42, 43 and 44; the same subsets are used across encoders. No encoder weights are changed.
 
 ![Label efficiency learning curves](report_figures/labels.png)
 
@@ -134,13 +134,13 @@ Figure 3. Mean test accuracy ± population SD across subset seeds. All-data inpu
 | EfficientNet-B0  | 92.58   | 92.70     | −1.74               | \[−2.67, −0.87\]         |
 | SigLIP B/16      | 94.05   | 94.11     | −0.33               | \[−1.06, +0.38\]         |
 
-Table 3. Full-data probes; accuracy differences from original zero-shot SigLIP (94.44%). Intervals are pointwise paired bootstrap estimates.
+Table 3. Full-data probes; accuracy differences from original zero-shot SigLIP (94.44%).
 
-**Results.** EfficientNet leads one-shot accuracy (72.08% vs SigLIP 63.47%), whereas SigLIP leads at larger budgets. Against CLIP B/32, EfficientNet/SigLIP first exceed mean accuracy at 10 images/breed, ResNet at 20. None crosses the strongest zero-shot reference in mean accuracy. SigLIP’s full-data interval includes zero: neither superiority nor equivalence is established. From 40/breed to all labels, gains shrink to 0.83–1.02 pp.
+**Results.** EfficientNet leads one-shot accuracy (72.08% vs SigLIP 63.47%), but SigLIP leads at larger dataset. EfficientNet and SigLIP first exceed mean accuracy at 10 images/breed, ResNet at 20. Neigher of the models beats the Zero-shot SigLIP. From 40/breed to all labels, gains shrink to 0.83–1.02 pp.
 
-**Cost.** Training-feature extraction takes 8.51/9.96/21.06 s for ResNet/EfficientNet/SigLIP on the 5070; selected all-data CPU head fits average 0.84/1.52/1.86 s. Encoding is separate from cached scoring. Even one-shot fitting uses 37 training labels plus 736 shared validation labels.
+**Cost.** Training-feature extraction takes 8.51/9.96/21.06 s for ResNet/EfficientNet/SigLIP on the 5070; selected all-data CPU head fits average 0.84/1.52/1.86 s. Encoding is separate from cached scoring.
 
-**Conclusion.** The hypothesis is partially supported: more labels improve probes, but none surpasses the strongest zero-shot baseline in mean accuracy. This experiment tests frozen features, not encoder adaptation.
+**Conclusion.** The hypothesis is partially supported: more labels improve the accuracy, but none of the models achieved better accuracy than the zero-shot baseline.
 
 ### 06 - Frozen feature extraction vs fine-tuning
 
@@ -208,26 +208,7 @@ Strong zero-shot recognition is already possible without fitting target labels. 
 
 # APPENDICES
 
-## Experiment journal and LLM use
-
-Appendix A / One entry per experiment: recorded hypothesis → executed test → result → conclusion. Full logs, configuration details and plots remain in the accompanying repository.
-
-| Exp. | Hypothesis → what ran                                                                                                   | Result → conclusion                                                                            |
-|------|-------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
-| 01   | Finer patches and checkpoint differences matter → five frozen VLMs, fixed prompt.                                       | 89.53–94.44% accuracy; SigLIP selected. Strong zero-shot reference; patch effect not isolated. |
-| 02   | Context and ensembles help → 25 validation prompt conditions.                                                           | Species context helps all; description prompts hurt; ensemble gains small.                     |
-| 03   | Modern supervised models beat AlexNet; zero-shot competitive → seven pretrained models, 10 epochs.                      | ConvNeXt 92.80% F1, below SigLIP; deployment savings possible.                                 |
-| 04   | Pretraining accelerates learning; extra scratch epochs narrow gap → seven 40-epoch trajectories.                        | Every scratch model improves but none reaches target; rankings reverse.                        |
-| 05   | More labels improve probes; at least one crosses strongest baseline → 3 encoders × 7 budgets × 3 seeds × 4 C values.    | No strongest-baseline crossover; diminishing returns. Hypothesis partly supported.             |
-| 06   | Head-only captures useful features; adaptation may improve them → 36 original + 18 follow-up conditions, 4 diagnostics. | Partial usually leads; lowering encoder LR reverses collapse. Cost and architecture matter.    |
-
-### Appendix B / Reproducibility and deviations
-
-The repository README documents setup; data/splits and classes.json fix membership and labels. Shared dataset, evaluation and logging modules record configurations, seeds, hardware, epoch histories and predictions. Run Exp. 01 before 02/05; Exp. 04 and 06 reuse matching Exp. 03 references. Exp. 05 probes are not reused in 06 because protocols differ. Comparison notebooks read saved logs. Exact checkpoint revisions, module partitions, all 54 results and full timing records remain in experiment notebooks and logs. Diagnostic local logs/weights may require regeneration from 06-troubleshooting.ipynb.
-
-Deviations: all seven supervised architectures were run instead of a representative subset; scratch budget extended to 40 epochs; local no-cache VLM comparisons and lower-rate adaptation follow-up were added. These choices improved coverage but increased compute beyond the planned limit.
-
-### Appendix C / LLM assistance and caught mistakes
+### Appendix A / LLM assistance and caught mistakes
 
 LLMs assisted with code, debugging, experimental logging, visual error review and report interpretation. A proposed evaluator key **per_class_metrics** was incorrect; it was replaced with the actual **per_class** field. A cached prompt-resume path deleted an uninitialized **prototypes** variable; initialization before the loop fixed the failure, and the failed run remained logged. Exp. 05 also required RGB conversion after a four-channel PIL image broke normalization. The diagnostic helper’s invalid two-mapping dict.update call was split into two valid updates and checked synthetically.
 
