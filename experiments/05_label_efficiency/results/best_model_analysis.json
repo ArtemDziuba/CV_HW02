@@ -1,0 +1,10 @@
+{
+  "model_name": "siglip_b16",
+  "budget": "all",
+  "seed": 42,
+  "breed_accuracy": 0.9411283728536386,
+  "species_accuracy": 0.9997274461706187,
+  "zero_shot_species_accuracy": 0.9997274461706187,
+  "corrected_zero_shot_errors": 92,
+  "new_errors_vs_zero_shot": 104
+}

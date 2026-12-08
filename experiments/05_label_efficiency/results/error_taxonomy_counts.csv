@@ -1,0 +1,7 @@
+primary_category,count,percentage
+visually similar breeds,31,62.0
+atypical appearance,7,14.0
+poor image quality,3,6.0
+unexplained,3,6.0
+occlusion or crop,3,6.0
+ambiguous label,3,6.0
