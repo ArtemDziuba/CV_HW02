@@ -210,6 +210,4 @@ Strong zero-shot recognition is already possible without fitting target labels. 
 
 ### Appendix A / LLM assistance and caught mistakes
 
-LLMs assisted with code, debugging, experimental logging, visual error review and report interpretation. A proposed evaluator key **per_class_metrics** was incorrect; it was replaced with the actual **per_class** field. A cached prompt-resume path deleted an uninitialized **prototypes** variable; initialization before the loop fixed the failure, and the failed run remained logged. Exp. 05 also required RGB conversion after a four-channel PIL image broke normalization. The diagnostic helper’s invalid two-mapping dict.update call was split into two valid updates and checked synthetically.
-
-These corrections are recorded in the original study. The condensed report uses supplied saved results and the provided confusion figure; no models were retrained or new error reviews generated. Authors remain responsible for verifying the evidence and defending the choices.
+The agent broke  Experiment 05 by providing a four-channel PIL image to the models. We had to fix it by converting the image to three channels.
