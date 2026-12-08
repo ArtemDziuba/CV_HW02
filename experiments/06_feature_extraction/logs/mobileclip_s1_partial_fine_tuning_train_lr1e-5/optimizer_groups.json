@@ -1,0 +1,14 @@
+{
+  "groups": [
+    {
+      "name": "head",
+      "learning_rate": 0.0001,
+      "parameter_count": 18981
+    },
+    {
+      "name": "encoder",
+      "learning_rate": 1e-05,
+      "parameter_count": 11733184
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "model_name": "resnet50",
+  "phase": "train",
+  "status": "started",
+  "time_utc": "2026-12-07T17:31:09.681253+00:00"
+}

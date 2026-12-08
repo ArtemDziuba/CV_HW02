@@ -1,0 +1,16 @@
+{
+  "total_parameters": 4249429,
+  "trainable_parameters": 47397,
+  "frozen_parameters": 4202032,
+  "head_parameters": 47397,
+  "backbone_parameters": 4202032,
+  "trainable_backbone_parameters": 0,
+  "unfrozen_modules_or_parameters": [
+    "classifier.3"
+  ],
+  "trainable_parameter_names": [
+    "classifier.3.weight",
+    "classifier.3.bias"
+  ],
+  "frozen_module_policy": "eval mode, including frozen BatchNorm running statistics and dropout"
+}

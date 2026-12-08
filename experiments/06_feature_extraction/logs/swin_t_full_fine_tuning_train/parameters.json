@@ -1,0 +1,9 @@
+{
+  "total_parameters": 27547807,
+  "trainable_parameters": 27547807,
+  "frozen_parameters": 0,
+  "unfrozen_modules_or_parameters": [
+    "<entire image classifier>"
+  ],
+  "trainable_parameter_names": null
+}

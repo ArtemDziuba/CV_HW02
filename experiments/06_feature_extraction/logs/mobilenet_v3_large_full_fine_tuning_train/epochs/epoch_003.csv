@@ -1,0 +1,2 @@
+model_name,phase,epoch,train_loss,val_loss,train_accuracy,val_accuracy,train_macro_f1,val_macro_f1,learning_rate,epoch_time_sec,training_time_sec,validation_time_sec,training_peak_vram_mb,validation_peak_vram_mb,training_mode,reused_from_experiment
+mobilenet_v3_large,train,3,0.2794201855912157,0.3283367662326149,0.9222146739130436,0.9089673913043478,0.922239471557797,0.90856409709607,0.0001,19.07801369999652,15.78566690000298,3.2923467999935383,1441.962890625,321.2412109375,full_fine_tuning,03

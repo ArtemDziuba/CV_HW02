@@ -1,0 +1,16 @@
+{
+  "total_parameters": 23583845,
+  "trainable_parameters": 75813,
+  "frozen_parameters": 23508032,
+  "head_parameters": 75813,
+  "backbone_parameters": 23508032,
+  "trainable_backbone_parameters": 0,
+  "unfrozen_modules_or_parameters": [
+    "fc"
+  ],
+  "trainable_parameter_names": [
+    "fc.weight",
+    "fc.bias"
+  ],
+  "frozen_module_policy": "eval mode, including frozen BatchNorm running statistics and dropout"
+}

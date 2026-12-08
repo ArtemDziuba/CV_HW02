@@ -1,0 +1,6 @@
+{
+  "model_name": "mobilenet_v3_large",
+  "phase": "test",
+  "status": "completed",
+  "time_utc": "2026-12-07T17:47:10.795199+00:00"
+}

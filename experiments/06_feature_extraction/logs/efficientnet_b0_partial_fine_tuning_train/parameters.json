@@ -1,0 +1,34 @@
+{
+  "total_parameters": 4054945,
+  "trainable_parameters": 1176789,
+  "frozen_parameters": 2878156,
+  "head_parameters": 47397,
+  "backbone_parameters": 4007548,
+  "trainable_backbone_parameters": 1129392,
+  "unfrozen_modules_or_parameters": [
+    "classifier.1",
+    "features.7",
+    "features.8"
+  ],
+  "trainable_parameter_names": [
+    "features.7.0.block.0.0.weight",
+    "features.7.0.block.0.1.weight",
+    "features.7.0.block.0.1.bias",
+    "features.7.0.block.1.0.weight",
+    "features.7.0.block.1.1.weight",
+    "features.7.0.block.1.1.bias",
+    "features.7.0.block.2.fc1.weight",
+    "features.7.0.block.2.fc1.bias",
+    "features.7.0.block.2.fc2.weight",
+    "features.7.0.block.2.fc2.bias",
+    "features.7.0.block.3.0.weight",
+    "features.7.0.block.3.1.weight",
+    "features.7.0.block.3.1.bias",
+    "features.8.0.weight",
+    "features.8.1.weight",
+    "features.8.1.bias",
+    "classifier.1.weight",
+    "classifier.1.bias"
+  ],
+  "frozen_module_policy": "eval mode, including frozen BatchNorm running statistics and dropout"
+}

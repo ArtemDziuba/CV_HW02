@@ -1,0 +1,34 @@
+{
+  "total_parameters": 86211621,
+  "trainable_parameters": 7501605,
+  "frozen_parameters": 78710016,
+  "head_parameters": 18981,
+  "backbone_parameters": 86192640,
+  "trainable_backbone_parameters": 7482624,
+  "unfrozen_modules_or_parameters": [
+    "head",
+    "encoder.transformer.resblocks.11",
+    "encoder.ln_post",
+    "encoder.proj"
+  ],
+  "trainable_parameter_names": [
+    "encoder.proj",
+    "encoder.transformer.resblocks.11.ln_1.weight",
+    "encoder.transformer.resblocks.11.ln_1.bias",
+    "encoder.transformer.resblocks.11.attn.in_proj_weight",
+    "encoder.transformer.resblocks.11.attn.in_proj_bias",
+    "encoder.transformer.resblocks.11.attn.out_proj.weight",
+    "encoder.transformer.resblocks.11.attn.out_proj.bias",
+    "encoder.transformer.resblocks.11.ln_2.weight",
+    "encoder.transformer.resblocks.11.ln_2.bias",
+    "encoder.transformer.resblocks.11.mlp.c_fc.weight",
+    "encoder.transformer.resblocks.11.mlp.c_fc.bias",
+    "encoder.transformer.resblocks.11.mlp.c_proj.weight",
+    "encoder.transformer.resblocks.11.mlp.c_proj.bias",
+    "encoder.ln_post.weight",
+    "encoder.ln_post.bias",
+    "head.weight",
+    "head.bias"
+  ],
+  "frozen_module_policy": "eval mode, including frozen BatchNorm running statistics and dropout"
+}

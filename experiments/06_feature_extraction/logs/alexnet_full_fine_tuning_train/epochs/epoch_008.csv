@@ -1,0 +1,2 @@
+model_name,phase,epoch,train_loss,val_loss,train_accuracy,val_accuracy,train_macro_f1,val_macro_f1,learning_rate,epoch_time_sec,training_time_sec,validation_time_sec,training_peak_vram_mb,validation_peak_vram_mb,training_mode,reused_from_experiment
+alexnet,train,8,0.1201884301440061,0.7907245962516122,0.9602581521739132,0.7880434782608695,0.9601603977934858,0.7921280256998252,0.0001,17.448252599991974,14.371233999991093,3.0770186000008835,1128.04736328125,975.3466796875,full_fine_tuning,03
