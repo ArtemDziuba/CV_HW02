@@ -32,4 +32,6 @@ experiments/03_supervised_architecture_benchmark/checkpoint/
 experiments/04_impact_of_pretraining/checkpoint/
 experiments/06_feature_extraction/checkpoint/
 experiments/06_feature_extraction/logs/troubleshooting_logs
+
+report_old.md
 # Configs, metrics, logs and figures remain trackable.
