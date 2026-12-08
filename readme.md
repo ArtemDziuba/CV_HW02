@@ -1,9 +1,10 @@
 # Oxford-IIIT Pet: zero-shot vs trained
 
-The local research plan is in `data/experiments.md`; the assignment requirements are in
+The local research plan is in `experiments.md`; the assignment requirements are in
 `assignment.md`. Shared code covers dataset management, evaluation and logging.
-Model loading, transforms, prompts, training, embeddings and plots stay in each
-experiment's notebooks.
+Experiment notebooks define their protocols, prompts, comparisons and plots.
+Experiment 06 also uses shared model adaptation and diagnostic helpers in
+`src/feature_adaptation.py` and `src/adaptation_diagnostics.py`.
 
 ## Experiment notebooks
 
@@ -17,6 +18,12 @@ experiment's notebooks.
 - [Experiment 05: label efficiency](experiments/05_label_efficiency/experiment.ipynb)
   compares frozen ResNet-34, EfficientNet-B0 and SigLIP B/16 linear probes at
   seven training-label budgets with three matched, nested subset seeds.
+- [Experiment 06: frozen feature extraction vs fine-tuning](experiments/06_feature_extraction/06-experiment.ipynb)
+  compares linear probing, partial fine-tuning and full fine-tuning across all
+  seven supervised architectures and five vision-language image encoders. Its
+  [comparison notebook](experiments/06_feature_extraction/06-comparison.ipynb)
+  reads saved logs, and its [troubleshooting notebook](experiments/06_feature_extraction/06-troubleshooting.ipynb)
+  investigates early CLIP-B/16 collapse using validation data only.
 
 Experiment 01 has been executed on an NVIDIA GeForce RTX 5070 Laptop GPU.
 The validation-selected SigLIP B/16 achieved **94.44% test accuracy** and
@@ -51,10 +58,49 @@ and the executed notebook's conclusion and 50-error LLM-assisted visual review.
 All probe selections also use the shared 736 validation labels. The three full-data
 seed runs intentionally use identical data and a deterministic solver.
 
-Model weights and feature caches stay ignored under `artifacts/`; the run configs,
-metrics, predictions, figures and notebook outputs are tracked. A fresh clone
-must regenerate the ignored caches by running Experiment 01 first.
-Experiments 01–05 are implemented here. Experiment 05 needs Experiment 01's
+Experiment 06 is executed: **54 completed training conditions and held-out test
+evaluations**, comprising 36 original model/strategy combinations and 18 additional
+conditions for Swin-T and all five vision-language encoders. Seven matching full
+fine-tuning runs reuse Experiment 03 training, leaving **47 new 10-epoch runs**.
+Each model has separate training and test cells. Training uses Adam, batch size 32,
+weight decay `1e-4`, FP32 and seed 42 on the shared 2,944/736/3,669 split. Validation
+macro F1 selects each checkpoint, retaining the earliest epoch on ties. Linear
+probing trains only the terminal 37-class linear head; partial tuning also trains
+explicitly listed final blocks/stages; full tuning trains the entire image model.
+Vision-language classifiers use the pretrained image encoder and a new supervised
+head, without the text encoder or prompt scoring. Frozen modules stay in evaluation
+mode. All image features are computed online, including during linear probing;
+test passes cover the complete test split without embedding or prediction caches.
+
+The original shared learning rate of `1e-4` caused severe full-tuning degradation
+in several vision-language encoders. Four additional **one-epoch CLIP-B/16 diagnostic
+cases**, separate from the 54 main conditions, varied head and encoder rates
+independently. Validation diagnostics identified the encoder rate as the key factor:
+lowering only the head rate did not prevent collapse. The follow-up sweep keeps the
+head at `1e-4` and lowers the unfrozen encoder to `1e-5`, saving separate `lr1e-5`
+runs and preserving the originals. All three strategies are rerun for each of the
+six models; linear probing is a control because its encoder remains frozen.
+Full-tuning test macro F1 rises from **9.89% to 88.97%** for CLIP-B/32,
+**11.16% to 93.56%** for CLIP-B/16 and **10.12% to 89.26%** for OpenCLIP-B/32.
+
+Partial tuning generally gives the strongest performance-cost trade-off in these
+runs. SigLIP B/16 with the lower encoder rate records the highest observed test
+macro F1, **95.35%**, with **95.42% accuracy** at validation-selected epoch 10.
+Model and rate choices use validation scores; the highest observed test score is
+reported descriptively. The comparison notebook reports both rate variants,
+including their validation scores, loss/validation curves, test metrics, parameter
+counts and measured costs. These are single-seed results, without multi-seed
+uncertainty estimates.
+Experiment 06 ran on an RTX 4060 Laptop GPU; reused Experiment 03 training retains
+its original runtime metadata and timings. Plots are saved in its `figures/` folder.
+
+Model weights and feature caches stay ignored under `artifacts/` or the supervised
+experiments' `checkpoint/` folders; main run configs, metrics, predictions, figures
+and notebook outputs are tracked. Experiment 06's detailed troubleshooting logs and
+snapshots under `logs/troubleshooting_logs/` are also ignored. A fresh clone must
+regenerate the ignored caches before reproducing the cached Experiment 01/02/05
+workflow by running Experiment 01 first.
+Experiments 01–06 are implemented here. Experiment 05 needs Experiment 01's
 SigLIP validation/test feature caches and baseline predictions; it does not need
 Experiments 03, 04 or 06. Its CNN weights and RGB preprocessing are explicit,
 and classifier regularization is chosen using validation macro F1 before test.
@@ -76,6 +122,20 @@ original measurements. With caches absent, Experiment 01 performs new inference.
 Validation decisions are saved before held-out evaluation; test scores must never
 be used to revise models or prompts.
 
+For Experiment 06, run setup and the original model training/test cells in
+`06-experiment.ipynb`. Default `REUSE_EXPERIMENT03=True` requires the matching
+Experiment 03 checkpoints and logs; set it to `False` before setup to train those
+seven conditions anew. Experiment 05 is not a dependency. The appended `lr1e-5`
+section has independent setup: run only that section to reproduce the additional
+sweep without rerunning the original cells. Each condition starts from its original
+pretrained weights, rather than continuing an earlier fine-tuned run. Existing
+outputs are protected by `OVERWRITE=False` and `LR_OVERWRITE=False`; reruns require
+an explicit choice of conditions and overwrite setting. Run `06-comparison.ipynb`
+to refresh tables and figures from logs without loading or executing models.
+Diagnostics are optional and use validation only; the fixed diagnostic readout
+uses an existing CLIP-B/16 linear-probe checkpoint. Recorded local runtime versions
+are saved in run configs and can differ from the repository's locked environment.
+
 ## Setup and notebook imports
 
 From the repository root, install the isolated environment and editable package:
@@ -88,7 +148,7 @@ uv run --extra notebook python -m ipykernel install --user --name pet-research -
 Select that kernel in Jupyter. The editable installation makes `from src...`
 work in nested experiment directories, without absolute paths or `sys.path`
 changes. `uv.lock` fixes dependency versions. The `notebook` extra supplies
-PyTorch, the kernel, execution tools and all five models' libraries.
+PyTorch, the kernel, execution tools and the model libraries used by the notebooks.
 For a specific CUDA build, install the appropriate PyTorch build in this same
 environment. Without uv: `python -m pip install -e ".[test,notebook]"`.
 
@@ -226,9 +286,12 @@ Set `score_type` to the actual notebook output: `logits`, `probabilities`, or
 and reserved for probability values. Probability score vectors must be normalized;
 raw similarities and logits must retain their own score type.
 
-Directories use only the model name and phase, such as `alexnet_train` and
+Default directory names use the model name and phase, such as `alexnet_train` and
 `alexnet_eval`. Held-out test evaluations use `alexnet_test`. Configurations require
 `model_name` and `phase` (`train`, `eval` or `test`).
+Experiment-specific names also identify prompts, adaptation strategies or rate
+variants: Experiment 06 uses `<model>_<strategy>_<train|test>`, with `_lr1e-5`
+appended for the lower-encoder-rate sweep.
 There are no generated execution identifiers, timestamps or random suffixes in
 directory names. Each directory contains `config.json` and `started.json`; the context
 adds `completed.json` or `failed.json` and re-raises errors, including interrupts.
@@ -273,9 +336,18 @@ resident model tensors, not reserved memory; the historical column name is
 nest CUDA measurements or run concurrent measured operations on the same device.
 Cached feature extraction is counted once, separately from classifier training.
 
-Each experiment owns its `experiment.ipynb`, `logs/`, `results/`, `figures/` and
-`artifacts/`. Store checkpoints and cached embeddings in that experiment's
-`artifacts/`; these and downloaded data/environments/caches are ignored by Git.
+Each experiment owns its notebooks and relevant `logs/`, `results/`, `figures/`
+and `artifacts/` folders. Cached embeddings and model downloads live in `artifacts/`;
+Experiments 03, 04 and 06 store training snapshots in their own `checkpoint/`
+folders. These weights and downloaded data/environments/caches are ignored by Git.
+Experiment 06 saves initial heads and best-validation inference snapshots under
+`checkpoint/<model>_<strategy>_train[_lr1e-5]/`, or references to reused Experiment 03
+checkpoints. Snapshots do not include optimizer state for resuming training. Its
+matching `logs/` folders contain parameter partitions, epoch histories/metrics,
+best-validation predictions and training summaries; test folders contain full
+metrics, 37-class logits, per-class results and raw/normalized confusion matrices.
+Detailed diagnostics and their snapshots live in the ignored
+`experiments/06_feature_extraction/logs/troubleshooting_logs/` folder.
 Experiments 01 and 02 use the same readable model/phase naming: validation outputs
 end in `_eval`, held-out outputs in `_test`. Experiment 02 adds the prompt name,
 for example `results/clip_b32_ensemble_test/`. Cross-model summaries use
